@@ -3,5 +3,9 @@
   "description": "AI skills, instructions, and Copilot rules for 8fold Quality Suite.",
   "type": "library",
   "license": "MIT",
-  "require": {}
+  "require": {},
+  "suggest": {
+    "8fold/php-efqs-contracts": "Provides standalone Attributes, Interfaces, and similar.",
+    "8fold/php-efqs-rules": "Provides the automated PHPStan rules and PHPCS sniffs referenced in these agent instructions."
+  }
 }
