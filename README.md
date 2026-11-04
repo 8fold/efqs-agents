@@ -2,8 +2,6 @@
 
 Rules and development philosophy governing human–AI collaboration on 8fold software projects.
 
-> **Note for AI agents:** This document provides high-level orientation and context for human developers. For operational execution rules, read [`AGENTS.md`](./AGENTS.md). If you arrived here via `AGENTS.md`, review this README first to establish overall project context.
-
 ---
 
 ## Purpose
@@ -23,7 +21,5 @@ Or import files individually and incorporate them into your projects.
 ## Structure and usage
 
 This package centers around development philosophy and agent instructions. It establishes guidelines for predictable, autonomous collaboration without enforcing runtime code changes.
-
-For full rules and instructions governing AI assistant behavior, see [`AGENTS.md`](./AGENTS.md).
 
 ---
