@@ -2,7 +2,7 @@
 applyTo: "**/*.php"
 ---
 
-# CompositeOperandsMustBeInParentheses
+# LogicalOperandsMustBeInParentheses
 
 ## Directive
 
