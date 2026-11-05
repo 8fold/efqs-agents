@@ -15,6 +15,9 @@ Group and order as listed above; desired to negation. ex.
 - MUST do X
 - SHOULD NOT do y
 - MUST NOT do z
+
+Level semantics are defined in the convention workflow's "Convention levels"
+section: MUST diagnostics are non-ignorable where the analyzer supports it.
 -->
 
 ## Rationale
