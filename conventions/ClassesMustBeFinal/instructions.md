@@ -6,7 +6,7 @@ applyTo: "**/*.php"
 
 ## Directive
 
-- Classes MUST be declared `final` unless explicitly declared `abstract`.
+- Classes MUST be declared `final`.
 
 ## Rationale
 
