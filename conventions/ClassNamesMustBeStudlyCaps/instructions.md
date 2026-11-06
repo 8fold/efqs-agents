@@ -8,6 +8,7 @@ applyTo: "**/*.php"
 
 - Class names MUST be written in [StudlyCaps](../../../docs/glossary.md) at declaration and at every reference, including `use` imports, type declarations, `new`, `instanceof`, `extends`, `implements`, `catch`, static access, and the `::class` constant.
 - Language-provided classes are not exempt: reference them in StudlyCaps even when the declared name is not StudlyCaps (for example, `StdClass`, not `stdClass`). The engine resolves class names case-insensitively, so the normalised casing is safe.
+- A single trailing underscore is tolerated for reserved-word collisions (for example, PHP-Parser's `Class_`).
 - Interface, trait, and enum names follow the same directive.
 
 ## Rationale
