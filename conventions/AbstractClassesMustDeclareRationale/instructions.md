@@ -2,7 +2,7 @@
 applyTo: "**/*.php"
 ---
 
-# Classes MUST declare rationale
+# Abstract classes MUST declare rationale
 
 ## Directive
 
@@ -10,20 +10,22 @@ applyTo: "**/*.php"
 
 ## Rationale
 
-Ensures composition over inheritance and prevents unintended class extension.
+Abstract classes exist to be extended. Requiring a declared rationale forces the extension contract to be stated up front, so subclasses are designed against documented intent rather than convenience — and so `abstract` remains a deliberate exception to final-by-default.
 
 ## Examples
 
 ### PHP
 
 ```php
-// non-compliant
+// Noncompliant
 abstract class User {}
 
 // Compliant
 
-use Eightfold\Efqs\Contracts\AbstractRationale;
+use Eightfold\EfqsContracts\AbstractRationale;
 
-#[AbstractRationale(‘Required by framework’)]
+#[AbstractRationale('Required by framework')]
 abstract class User {}
 ```
+
+The `AbstractRationale` attribute is planned for `8fold/php-efqs-contracts` and does not exist yet; building it is this convention's Attribute layer.

@@ -6,7 +6,7 @@ applyTo: "**/*.php"
 
 ## Directive
 
-- Classes MUST be declared `final` unless explicitly declared `abstract`.
+- Classes SHOULD be declared `final` unless explicitly declared `abstract`.
 
 ## Rationale
 
@@ -17,7 +17,7 @@ Ensures composition over inheritance and prevents unintended class extension.
 ### PHP
 
 ```php
-// non-compliant
+// Noncompliant
 class User {}
 
 // Compliant
