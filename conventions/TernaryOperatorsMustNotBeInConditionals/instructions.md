@@ -8,7 +8,7 @@ applyTo: "**/*.php"
 
 - MUST keep ternary operators out of the condition expression of `if`, `elseif`, `while`, `do…while`, and `for`.
 - This includes full ternaries (`? :`) and shorthand ternaries (`?:`).
-- A ternary nested inside a ternary condition is also in a conditional condition and is noncompliant.
+- A ternary nested inside a ternary condition within an if-family condition is noncompliant; standalone nesting is governed separately (see #93).
 - `switch` and `match` subjects are not boolean conditions and are excluded.
 - Assign the ternary result to a named variable before testing it.
 - Null coalescing (`??`) is not a ternary and is unaffected.
@@ -28,13 +28,13 @@ names the intermediate value and flattens the read.
 if ($rank !== null && (($direction > 0) ? $rank <= $precedence : $rank < $precedence)) {
 }
 
-$label = $isReady ? 'ready' : 'waiting';
-if ($label === 'ready') {
-}
-
 // Compliant
 $withinPrecedence = ($direction > 0) ? $rank <= $precedence : $rank < $precedence;
 if ($rank !== null && $withinPrecedence) {
+}
+
+$label = $isReady ? 'ready' : 'waiting';
+if ($label === 'ready') {
 }
 
 switch ($status ? 'ready' : 'waiting') {
