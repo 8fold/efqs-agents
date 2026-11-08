@@ -1,5 +1,5 @@
 --- 
-applyTo: “**/*.php”
+applyTo: "**/*.php"
 ---
 
 # Classes MUST NOT be subclass 
