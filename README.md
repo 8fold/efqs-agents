@@ -45,7 +45,7 @@ This package centers around development philosophy and agent instructions. It es
 | [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | unavailable | unavailable |
 | [Classes Must Be Final](conventions/ClassesMustBeFinal/instructions.md) | available | available | available |
 | [Classes Must Not Be Subclass](conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
-| [Classes Should Be Final](conventions/ClassesShouldBeFinal/instructions.md) | available | unavailable | unavailable |
+| [Classes Should Be Final](conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
 
 ## Conventions under consideration
 
