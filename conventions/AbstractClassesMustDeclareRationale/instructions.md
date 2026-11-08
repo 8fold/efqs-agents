@@ -28,4 +28,4 @@ use Eightfold\EfqsContracts\AbstractRationale;
 abstract class User {}
 ```
 
-The `AbstractRationale` attribute is planned for `8fold/php-efqs-contracts` and does not exist yet; building it is this convention's Attribute layer.
+`AbstractRationale` is provided by `8fold/php-efqs-contracts` and accepts one string rationale. Consumers may layer their own string-backed enum or structure over that value; this convention does not prescribe one.

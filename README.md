@@ -34,6 +34,7 @@ This package centers around development philosophy and agent instructions. It es
 | [Ternary Operators Must Not Be In Conditionals](conventions/TernaryOperatorsMustNotBeInConditionals/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be In Switch Or Match](conventions/TernaryOperatorsMustNotBeInSwitchOrMatch/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be Nested](conventions/TernaryOperatorsMustNotBeNested/instructions.md) | available | true | true |
+| [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | true | true |
 
 ## Available conventions
 
@@ -42,7 +43,6 @@ This package centers around development philosophy and agent instructions. It es
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
-| [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | unavailable | unavailable |
 | [Classes Must Be Final](conventions/ClassesMustBeFinal/instructions.md) | available | available | available |
 | [Classes Must Not Be Subclass](conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
