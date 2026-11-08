@@ -22,10 +22,10 @@ Or import files individually and incorporate them into your projects.
 
 This package centers around development philosophy and agent instructions. It establishes guidelines for predictable, autonomous collaboration without enforcing runtime code changes.
 
-<!-- @conventions:start -->
-<!-- Generated from analysis.php; do not edit between these markers. -->
-
 ## Eightfold conventions
+
+<!-- @conventions:eightfold -->
+<!-- This table is generated from analysis.php; do not edit. -->
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
@@ -37,6 +37,9 @@ This package centers around development philosophy and agent instructions. It es
 
 ## Available conventions
 
+<!-- @conventions:available -->
+<!-- This table is generated from analysis.php; do not edit. -->
+
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | unavailable | unavailable |
@@ -46,12 +49,13 @@ This package centers around development philosophy and agent instructions. It es
 
 ## Conventions under consideration
 
+<!-- @conventions:consideration -->
+<!-- This table is generated from analysis.php; do not edit. -->
+
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | Files Must Import Class Names | internal | true | true |
 | Files Must Not Group Imported Class Names | internal | true | true |
 | Magic Methods Must Not Be Called Directly | unavailable | unavailable | unavailable |
-
-<!-- @conventions:end -->
 
 ---
