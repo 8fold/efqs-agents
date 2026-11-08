@@ -16,9 +16,7 @@ applyTo: "**/*.php"
 
 ## Rationale
 
-A nested ternary is a hidden chained conditional regardless of which expression
-position contains the inner operator. Extracting the intermediate result names
-the decision and keeps each ternary expression to one branching level.
+A nested ternary is a hidden chained conditional regardless of which expression position contains the inner operator. Extracting the intermediate result names the decision and keeps each ternary expression to one branching level.
 
 ## Examples
 
@@ -47,6 +45,4 @@ $label = match (true) {
 };
 ```
 
-There are no attribute exemptions. Suppression behavior follows the analyzer
-configuration documented by the consumer; this MUST convention has no
-per-expression opt-out.
+There are no attribute exemptions. Suppression behavior follows the analyzer configuration documented by the consumer; this MUST convention has no per-expression opt-out.

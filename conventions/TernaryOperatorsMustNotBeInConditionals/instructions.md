@@ -15,9 +15,7 @@ applyTo: "**/*.php"
 
 ## Rationale
 
-A ternary inside a conditional forces the reader to hold two branchings — the
-ternary's and the conditional's — in one expression. Extracting the result
-names the intermediate value and flattens the read.
+A ternary inside a conditional forces the reader to hold two branchings — the ternary's and the conditional's — in one expression. Extracting the result names the intermediate value and flattens the read.
 
 ## Examples
 
