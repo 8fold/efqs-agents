@@ -22,4 +22,36 @@ Or import files individually and incorporate them into your projects.
 
 This package centers around development philosophy and agent instructions. It establishes guidelines for predictable, autonomous collaboration without enforcing runtime code changes.
 
+<!-- @conventions:start -->
+<!-- Generated from analysis.php; do not edit between these markers. -->
+
+## Eightfold conventions
+
+| Convention | Agent | Style | Static analysis |
+| :--- | :--- | :--- | :--- |
+| [Logical Operands Must Be In Parentheses](conventions/LogicalOperandsMustBeInParentheses/instructions.md) | available | true | true |
+| [Ternary Conditions Must Be In Parentheses](conventions/TernaryConditionsMustBeInParentheses/instructions.md) | available | true | true |
+| [Ternary Operators Must Not Be In Conditionals](conventions/TernaryOperatorsMustNotBeInConditionals/instructions.md) | available | true | true |
+| [Ternary Operators Must Not Be In Switch Or Match](conventions/TernaryOperatorsMustNotBeInSwitchOrMatch/instructions.md) | available | true | true |
+| [Ternary Operators Must Not Be Nested](conventions/TernaryOperatorsMustNotBeNested/instructions.md) | available | true | true |
+
+## Available conventions
+
+| Convention | Agent | Style | Static analysis |
+| :--- | :--- | :--- | :--- |
+| [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | unavailable | unavailable |
+| [Classes Must Be Final](conventions/ClassesMustBeFinal/instructions.md) | available | unavailable | unavailable |
+| [Classes Must Not Be Subclass](conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
+| [Classes Should Be Final](conventions/ClassesShouldBeFinal/instructions.md) | available | unavailable | unavailable |
+
+## Conventions under consideration
+
+| Convention | Agent | Style | Static analysis |
+| :--- | :--- | :--- | :--- |
+| Files Must Import Class Names | internal | true | true |
+| Files Must Not Group Imported Class Names | internal | true | true |
+| Magic Methods Must Not Be Called Directly | unavailable | unavailable | unavailable |
+
+<!-- @conventions:end -->
+
 ---
