@@ -33,14 +33,11 @@ $withinPrecedence = ($direction > 0) ? $rank <= $precedence : $rank < $precedenc
 if ($rank !== null && $withinPrecedence) {
 }
 
-$label = $isReady ? 'ready' : 'waiting';
+$label = ($isReady) ? 'ready' : 'waiting';
 if ($label === 'ready') {
 }
 
-switch ($status ? 'ready' : 'waiting') {
-}
-
-$subject = $status ? 'ready' : 'waiting';
+$subject = ($status) ? 'ready' : 'waiting';
 match ($subject) {
     'ready' => true,
     default => false,
