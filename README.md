@@ -20,7 +20,7 @@ Or import files individually and incorporate them into your projects.
 
 ## Structure and usage
 
-This package centers around development philosophy and agent instructions. It establishes guidelines for predictable, autonomous collaboration without enforcing runtime code changes.
+This package centers around development philosophy and agent instructions. It establishes guidelines for predictable, autonomous collaboration without enforcing runtime code changes. Canonical terms live in the [glossary](docs/glossary.md).
 
 ## Eightfold conventions
 
