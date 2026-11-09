@@ -7,6 +7,8 @@ applyTo: "**/*.php"
 ## Directive
 
 - Classes SHOULD be declared `final` unless explicitly declared `abstract`.
+- Classes decorated with PHP's built-in `#[\Attribute]` marker are exempt from
+  the finality recommendation, including imported and aliased spellings.
 
 ## Rationale
 

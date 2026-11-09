@@ -7,6 +7,8 @@ applyTo: "**/*.php"
 ## Directive
 
 - Classes declared `abstract` MUST be decorated with the `AbstractRationale` attribute.
+- Classes decorated with PHP's built-in `#[\Attribute]` marker are exempt from
+  the rationale requirement, including imported and aliased spellings.
 
 ## Rationale
 
