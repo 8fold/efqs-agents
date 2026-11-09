@@ -38,6 +38,16 @@ This package centers around development philosophy and agent instructions. It es
 | [Files Must Not Group Imported Class Names](conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
 | [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | true | true |
 
+### PHPStan
+
+<!-- @conventions:phpstan-strict -->
+
+<!-- @conventions:phpstan-core -->
+
+### Spaze disallowed function calls
+
+We adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaze/phpstan-disallowed-calls).
+
 ## Available conventions
 
 <!-- @conventions:available -->
