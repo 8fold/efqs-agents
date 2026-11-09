@@ -48,6 +48,7 @@ This package centers around development philosophy and agent instructions. It es
 | [Classes Must Be Final](conventions/ClassesMustBeFinal/instructions.md) | available | available | available |
 | [Classes Must Not Be Subclass](conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
+| [Overridden Methods Must Declare Override](conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | unavailable |
 
 ## Conventions under consideration
 
@@ -57,6 +58,5 @@ This package centers around development philosophy and agent instructions. It es
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | Magic Methods Must Not Be Called Directly | unavailable | unavailable | unavailable |
-| Overridden Methods Must Declare Override | unavailable | unavailable | unavailable |
 
 ---
