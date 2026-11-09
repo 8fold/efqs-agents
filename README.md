@@ -34,6 +34,8 @@ This package centers around development philosophy and agent instructions. It es
 | [Ternary Operators Must Not Be In Conditionals](conventions/TernaryOperatorsMustNotBeInConditionals/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be In Switch Or Match](conventions/TernaryOperatorsMustNotBeInSwitchOrMatch/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be Nested](conventions/TernaryOperatorsMustNotBeNested/instructions.md) | available | true | true |
+| [Files Must Import Class Names](conventions/FilesMustImportClassNames/instructions.md) | available | true | true |
+| [Files Must Not Group Imported Class Names](conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
 | [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | true | true |
 
 ## Available conventions
@@ -54,8 +56,6 @@ This package centers around development philosophy and agent instructions. It es
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
-| Files Must Import Class Names | internal | true | true |
-| Files Must Not Group Imported Class Names | internal | true | true |
 | Magic Methods Must Not Be Called Directly | unavailable | unavailable | unavailable |
 
 ---
