@@ -57,5 +57,6 @@ This package centers around development philosophy and agent instructions. It es
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | Magic Methods Must Not Be Called Directly | unavailable | unavailable | unavailable |
+| Overridden Methods Must Declare Override | unavailable | unavailable | unavailable |
 
 ---
