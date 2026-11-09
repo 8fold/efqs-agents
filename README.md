@@ -41,8 +41,39 @@ This package centers around development philosophy and agent instructions. It es
 ### PHPStan
 
 <!-- @conventions:phpstan-strict -->
+<!-- This table is generated from analysis.php; do not edit. -->
+
+| Toggle | State |
+| :--- | :--- |
+| `disallowedLooseComparison` | adopted |
+| `booleansInConditions` | adopted |
+| `booleansInLoopConditions` | adopted |
+| `uselessCast` | adopted |
+| `requireParentConstructorCall` | adopted |
+| `disallowedBacktick` | adopted |
+| `disallowedEmpty` | adopted |
+| `disallowedImplicitArrayCreation` | adopted |
+| `disallowedShortTernary` | adopted |
+| `overwriteVariablesWithLoop` | adopted |
+| `closureUsesThis` | adopted |
+| `matchingInheritedMethodNames` | adopted |
+| `numericOperandsInArithmeticOperators` | adopted |
+| `strictFunctionCalls` | adopted |
+| `dynamicCallOnStaticMethod` | adopted |
+| `switchConditionsMatchingType` | adopted |
+| `noVariableVariables` | pending |
+| `strictArrayFilter` | adopted |
+| `illegalConstructorMethodCall` | adopted |
 
 <!-- @conventions:phpstan-core -->
+<!-- This table is generated from analysis.php; do not edit. -->
+
+| Parameter | State |
+| :--- | :--- |
+| `checkClassCaseSensitivity` | adopted |
+| `checkInternalClassCaseSensitivity` | adopted |
+| `checkMissingOverridePropertyAttribute` | adopted |
+| `reportNonIntStringArrayKey` | adopted |
 
 ### Spaze disallowed function calls
 
