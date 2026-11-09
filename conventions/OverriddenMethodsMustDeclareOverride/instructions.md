@@ -40,3 +40,5 @@ class MarkedChildClass extends ParentClass
 ```
 
 Implementations of interface or abstract methods are exempt because they satisfy a declared contract rather than replace a concrete parent implementation. Constructors are exempt because the native attribute is not legal on constructors.
+
+This scope is a deliberate narrowing of PHP's native `#[\Override]` semantics: the RFC (passed 22–1, explicitly modeled on Java's `@Override`) also licenses the attribute on interface and trait implementations. 8fold follows the C#/Swift/TypeScript reading instead, where interface and protocol conformance is contract satisfaction, distinct from overriding.
