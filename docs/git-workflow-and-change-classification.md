@@ -33,7 +33,7 @@ Alters observable behavior, public APIs, CLI signatures, default configurations,
   - `refactor:` Internal restructuring without behavior changes (**Refactoring**).
   - `feat:`, `fix:`, `perf:` Observable capabilities or contract updates (**Re-engineering**).
   - `docs:`, `test:`, `chore:` Maintenance, verification, or documentation.
-  - Append `!` or `BREAKING CHANGE:` footer for breaking contract changes.
+  - `BREAKING CHANGE:` footer for breaking contract changes.
 - **PR Template Compliance:** Inspect [the pull request template](../../../.github/pull_request_template.md), complete all required sections, and classify each meaningful change in the PR body.
 
 ---
