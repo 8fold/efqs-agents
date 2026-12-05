@@ -1,7 +1,7 @@
 <!-- 
 CONSUMER ADOPTION NOTE:
 For optimal agent context loading and zero-indirection turn execution, 
-inline the concise summary directly into root governance files (`.github/copilot-instructions.md` / `.github/contributing.md`).
+inline the concise summary directly into root governance files (`.github/copilot-instructions.md` / `.github/CONTRIBUTING.md`).
 Use this document as an extended operational reference for change classification details and git/PR workflow guardrails.
 -->
 
