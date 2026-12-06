@@ -89,6 +89,7 @@ We adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaz
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | [Classes Must Be Final](conventions/ClassesMustBeFinal/instructions.md) | available | available | available |
+| [Classes Must Be Standalone](conventions/ClassesMustBeStandalone/instructions.md) | available | available | available |
 | [Classes Must Not Be Subclass](conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
 | [Overridden Methods Must Declare Override](conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | available |
