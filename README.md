@@ -75,6 +75,7 @@ This package centers around development philosophy and agent instructions. It es
 | `checkInternalClassCaseSensitivity` | adopted |
 | `checkMissingOverridePropertyAttribute` | adopted |
 | `reportNonIntStringArrayKey` | adopted |
+| `treatPhpDocTypesAsCertain` | pending |
 
 ### Spaze disallowed function calls
 
