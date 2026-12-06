@@ -93,6 +93,7 @@ We adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaz
 | [Classes Must Not Be Subclass](conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
 | [Overridden Methods Must Declare Override](conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | available |
+| [Subclasses Must Declare Rationale](conventions/SubclassesMustDeclareRationale/instructions.md) | available | available | available |
 
 ## Conventions under consideration
 
