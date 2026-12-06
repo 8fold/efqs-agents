@@ -8,9 +8,9 @@ applyTo: "**/*.php"
 
 - Concrete classes MUST be declared `final`.
 - Concrete classes MUST NOT extend another class.
-- Abstract classes are exempt when they comply with
-  `AbstractClassesMustDeclareRationale`.
-- Interfaces, traits, enums, anonymous classes, and classes decorated with
+- Abstract classes are outside this convention: they cannot be declared
+  `final`.
+- Interfaces, traits, enums, anonymous classes, and classes carrying
   PHP's built-in `#[\Attribute]` marker are outside this convention.
 
 ## Rationale
@@ -22,12 +22,13 @@ concrete class has one explicit standalone contract.
 ## Examples
 
 ```php
-// non-compliant
+// Noncompliant
 class User {}
 class Admin extends User {}
 
 // Compliant
 final class User {}
-#[\AbstractRationale('Framework extension point.')]
+
+// Outside this convention
 abstract class Base {}
 ```
