@@ -81,7 +81,7 @@ This package centers around development philosophy and agent instructions. It es
 
 We adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaze/phpstan-disallowed-calls).
 
-## Available conventions
+## Other available conventions
 
 <!-- @conventions:available -->
 <!-- This table is generated from analysis.php; do not edit. -->
