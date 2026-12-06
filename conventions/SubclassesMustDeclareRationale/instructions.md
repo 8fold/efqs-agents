@@ -6,7 +6,7 @@ applyTo: "**/*.php"
 
 ## Directive
 
-- Named classes declared with an `extends` clause MUST be decorated with the `InheritanceRationale` attribute.
+- Named classes declared with an `extends` clause MUST be decorated with the `SubclassRationale` attribute.
 - Anonymous classes are exempt because they have no declaration name to which the attribute can attach.
 - The attribute target is the class declaration; this convention does not add a clause-level target or duplicate the `ClassesShouldBeStandalone` preference.
 
@@ -24,10 +24,10 @@ class AdminUser extends User {}
 
 // Compliant
 
-use Eightfold\EfqsContracts\InheritanceRationale;
+use Eightfold\EfqsContracts\SubclassRationale;
 
-#[InheritanceRationale('AdminUser adds role-based permissions to User')]
+#[SubclassRationale('AdminUser adds role-based permissions to User')]
 class AdminUser extends User {}
 ```
 
-`InheritanceRationale` is provided by `8fold/php-efqs-contracts` and accepts one string rationale. Consumers may layer their own string-backed enum or structure over that value; this convention does not prescribe one.
+`SubclassRationale` is provided by `8fold/php-efqs-contracts` and accepts one string rationale. Consumers may layer their own string-backed enum or structure over that value; this convention does not prescribe one.
