@@ -22,7 +22,7 @@ Or import files individually and incorporate them into your projects.
 
 This package centers around development philosophy and agent instructions. It establishes guidelines for predictable, autonomous collaboration without enforcing runtime code changes. Canonical terms live in the [glossary](docs/glossary.md).
 
-## Eightfold conventions
+## 8fold Conventions
 
 <!-- @conventions:eightfold -->
 <!-- This table is generated from analysis.php; do not edit. -->
