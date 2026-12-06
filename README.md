@@ -29,7 +29,6 @@ This package centers around development philosophy and agent instructions. It es
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
-| [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | true | true |
 | [Files Must Import Class Names](conventions/FilesMustImportClassNames/instructions.md) | available | true | true |
 | [Files Must Not Group Imported Class Names](conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
 | [Logical Operands Must Be In Parentheses](conventions/LogicalOperandsMustBeInParentheses/instructions.md) | available | true | true |
@@ -88,6 +87,7 @@ We adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaz
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
+| [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | available | available |
 | [Classes Must Be Final](conventions/ClassesMustBeFinal/instructions.md) | available | available | available |
 | [Classes Must Be Standalone](conventions/ClassesMustBeStandalone/instructions.md) | available | available | available |
 | [Classes Must Not Be Subclass](conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
