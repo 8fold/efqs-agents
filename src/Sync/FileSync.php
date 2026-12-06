@@ -1,0 +1,189 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Eightfold\EfqsAgents\Sync;
+
+use RuntimeException;
+
+/**
+ * The sync state machine for one directory of canonical files:
+ *
+ * - absent locally: write (check mode: report missing).
+ * - present with a header whose recorded hash still matches the local
+ *   payload: overwrite cleanly (unmodified since last sync; version bumps
+ *   flow through).
+ * - present with a header whose recorded hash no longer matches: locally
+ *   modified — skip with a warning unless forced.
+ * - present without a header: consumer-owned — never touched; reported as
+ *   foreign when its name collides with a canonical file.
+ * - local files carrying a sync header with no canonical counterpart are
+ *   stale: removed on sync, reported in check mode.
+ */
+final class FileSync
+{
+    public const string WRITE = 'write';
+
+    public const string CHECK = 'check';
+
+    public function __construct(
+        private readonly string $version,
+    ) {
+    }
+
+    /**
+     * @param array<string, string> $canonical target filename => payload
+     * @param self::WRITE|self::CHECK $mode
+     * @return array{
+     *     written: list<string>,
+     *     skipped: list<string>,
+     *     foreign: list<string>,
+     *     stale: list<string>,
+     *     drifted: list<string>
+     * }
+     */
+    public function sync(array $canonical, string $targetDirectory, string $mode, bool $force): array
+    {
+        $result = [
+            'written' => [],
+            'skipped' => [],
+            'foreign' => [],
+            'stale' => [],
+            'drifted' => [],
+        ];
+
+        ksort($canonical);
+        foreach ($canonical as $name => $payload) {
+            $target = $targetDirectory . '/' . $name;
+            $this->syncOne($name, $target, $payload, $mode, $force, $result);
+        }
+
+        foreach ($this->localSyncedFiles($targetDirectory) as $name) {
+            if (array_key_exists($name, $canonical) === false) {
+                $result['stale'][] = $name;
+                if ($mode === self::WRITE) {
+                    unlink($targetDirectory . '/' . $name);
+                }
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param array{
+     *     written: list<string>,
+     *     skipped: list<string>,
+     *     foreign: list<string>,
+     *     stale: list<string>,
+     *     drifted: list<string>
+     * } $result
+     */
+    private function syncOne(
+        string $name,
+        string $target,
+        string $payload,
+        string $mode,
+        bool $force,
+        array &$result
+    ): void {
+        if (is_file($target) === false) {
+            $this->apply($name, $target, $payload, $mode, 'missing', $result);
+            return;
+        }
+
+        $contents = file_get_contents($target);
+        if ($contents === false) {
+            throw new RuntimeException('Unable to read sync target: ' . $target);
+        }
+
+        $existing = Header::parse($contents);
+        if ($existing === null) {
+            $result['foreign'][] = $name;
+            return;
+        }
+
+        $localHash = Header::hash($existing['payload']);
+        $canonicalHash = Header::hash($payload);
+        if ($localHash !== $existing['hash']) {
+            if ($force && $mode === self::WRITE) {
+                file_put_contents($target, Header::wrap($payload, $this->version));
+                $result['written'][] = $name;
+                return;
+            }
+            $result['skipped'][] = $name;
+            return;
+        }
+
+        if ($existing['hash'] === $canonicalHash && $mode === self::WRITE) {
+            // Unmodified since last sync and payload unchanged: rewrite only
+            // when the header itself is stale (a version bump).
+            $wrapped = Header::wrap($payload, $this->version);
+            if ($contents !== $wrapped) {
+                file_put_contents($target, $wrapped);
+                $result['written'][] = $name;
+            }
+            return;
+        }
+
+        if ($existing['hash'] !== $canonicalHash) {
+            $this->apply($name, $target, $payload, $mode, 'outdated', $result);
+        }
+    }
+
+    /**
+     * @param array{
+     *     written: list<string>,
+     *     skipped: list<string>,
+     *     foreign: list<string>,
+     *     stale: list<string>,
+     *     drifted: list<string>
+     * } $result
+     */
+    private function apply(
+        string $name,
+        string $target,
+        string $payload,
+        string $mode,
+        string $reason,
+        array &$result
+    ): void {
+        if ($mode === self::CHECK) {
+            $result['drifted'][] = $name . ' (' . $reason . ')';
+            return;
+        }
+
+        $directory = dirname($target);
+        if (is_dir($directory) === false && mkdir($directory, 0755, true) === false) {
+            throw new RuntimeException('Unable to create sync directory: ' . $directory);
+        }
+
+        file_put_contents($target, Header::wrap($payload, $this->version));
+        $result['written'][] = $name;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function localSyncedFiles(string $targetDirectory): array
+    {
+        if (is_dir($targetDirectory) === false) {
+            return [];
+        }
+
+        $files = glob($targetDirectory . '/*.md');
+        if ($files === false) {
+            return [];
+        }
+
+        $synced = [];
+        foreach ($files as $path) {
+            $contents = file_get_contents($path);
+            if ($contents !== false && Header::parse($contents) !== null) {
+                $synced[] = basename($path);
+            }
+        }
+
+        return $synced;
+    }
+}

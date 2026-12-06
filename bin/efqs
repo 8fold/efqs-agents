@@ -1,0 +1,27 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * vendor/bin/efqs — thin runner. The implementation lives in
+ * src/Sync/EfqsCommand.php so this file stays PSR-1-clean (declares nothing,
+ * only executes).
+ */
+
+use Eightfold\EfqsAgents\Sync\EfqsCommand;
+
+foreach (
+    [
+        $_composer_autoload_path ?? null,
+        __DIR__ . '/../../../vendor/autoload.php',
+        __DIR__ . '/../vendor/autoload.php',
+    ] as $autoload
+) {
+    if (is_string($autoload) && is_file($autoload)) {
+        require_once $autoload;
+        break;
+    }
+}
+
+exit(EfqsCommand::run($argv, dirname(__DIR__)));

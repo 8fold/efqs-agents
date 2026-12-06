@@ -22,6 +22,19 @@ Or import files individually and incorporate them into your projects.
 
 This package centers around development philosophy and agent instructions. It establishes guidelines for predictable, autonomous collaboration without enforcing runtime code changes. Canonical terms live in the [glossary](docs/glossary.md).
 
+## Syncing into a consuming repository
+
+The package ships `vendor/bin/efqs`, which pull-syncs canonical content into a consuming repository — agents are the primary consumer of this content, so the text must be present in the consumer rather than linked:
+
+```bash
+vendor/bin/efqs sync-docs           # docs/ into docs/8fold/
+vendor/bin/efqs sync-instructions   # conventions/ into .github/instructions/ as 8fold-<Convention>.instructions.md
+vendor/bin/efqs sync-docs --check   # CI freshness check; exit 1 on drift
+vendor/bin/efqs sync-docs --force   # overwrite locally modified synced files
+```
+
+Each synced file carries a first-line header recording the package version and a sha256 of its payload. A file you have not modified since its last sync accepts updates cleanly; a locally modified file is skipped with a warning unless `--force` is given. Files without the header are never touched.
+
 ## 8fold Conventions
 
 <!-- @conventions:eightfold -->
