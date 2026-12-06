@@ -8,7 +8,7 @@ applyTo: "**/*.php"
 
 - Named classes declared with an `extends` clause MUST be decorated with the `SubclassRationale` attribute.
 - Anonymous classes are exempt because they have no declaration name to which the attribute can attach.
-- The attribute target is the class declaration; this convention does not add a clause-level target or duplicate the `ClassesShouldBeStandalone` preference.
+- The attribute target is the class declaration; the engine has no clause-level attribute target. This convention governs only the presence of the rationale attribute on extending classes; whether a class should extend at all is a separate concern.
 
 ## Rationale
 
