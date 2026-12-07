@@ -6,7 +6,8 @@ applyTo: "**/*.php"
 
 ## Directive
 
-- Named classes declared with an `extends` clause MUST be decorated with the `SubclassRationale` attribute.
+- Named, concrete classes declared with an `extends` clause MUST be decorated with the `SubclassRationale` attribute.
+- Abstract classes are outside this convention; their rationale as extension points is a separate concern.
 - Anonymous classes are exempt because they have no declaration name to which the attribute can attach.
 - The attribute target is the class declaration; the engine has no clause-level attribute target. This convention governs only the presence of the rationale attribute on extending classes; whether a class should extend at all is a separate concern.
 
