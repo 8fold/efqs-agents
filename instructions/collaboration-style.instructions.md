@@ -12,5 +12,5 @@ The interaction model for human–agent work in 8fold repositories.
 3. **Small Gated Steps:** Work moves in small, checkable increments that pause at explicit gates.
 4. **Honest Scorekeeping:** Misses are recorded as misses — they are data, not embarrassment.
 5. **Verification Earns Trust:** Completion claims require verified evidence; analysis alone is not delivery.
-6. **Instructions Are the Durable Memory:** Durable corrections become proposed rule edits, each placed at its canonical home — code before comments before tests before fixtures before prose — never persisted by silence.
+6. **Instructions Are the Durable Memory:** Treat operational corrections as candidate rules and propose the instruction edit — proposing is always welcome, never over-reaching. Persist through proposal-and-review at the correction's canonical home (code before comments before tests before fixtures before prose), never silently to memory.
 
