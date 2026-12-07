@@ -6,8 +6,8 @@ namespace Eightfold\EfqsAgents\Sync;
 
 /**
  * The consumer's content map: an optional "extra"."efqs-agents" section in
- * the consuming repository's composer.json choosing which canonical files
- * each sync surface takes:
+ * the consuming repository's composer.json choosing what each sync surface
+ * takes:
  *
  *     "extra": {
  *         "efqs-agents": {
@@ -15,15 +15,29 @@ namespace Eightfold\EfqsAgents\Sync;
  *                 "include": ["glossary.md"],
  *                 "exclude": ["git-workflow-and-change-classification.md"]
  *             },
- *             "instructions": { "exclude": ["8fold-ClassesMustBeFinal.instructions.md"] }
+ *             "instructions": {
+ *                 "include": ["ClassesShouldBeStandalone"],
+ *                 "exclude": ["graphify"]
+ *             }
  *         }
  *     }
  *
- * A file syncs when it is not excluded and — when an include list is present
- * — included. Exclusion is policy: excluded files are skipped even under
- * --force, and an excluded file already synced locally is left in place
- * rather than swept as stale (exclusion means "not managed by sync", not
- * "delete"). With no config at all, every surface syncs everything.
+ * The docs surface is default-include-all and keyed by filename: a doc syncs
+ * when it is not excluded and — when an include list is present — included.
+ * Exclusion is policy: excluded docs are skipped even under --force, and an
+ * excluded doc already synced locally is left in place rather than swept as
+ * stale (exclusion means "not managed by sync", not "delete").
+ *
+ * The instructions surface is strict opt-in and keyed by slug (the convention
+ * directory name, or the operational file's basename without extension):
+ * nothing syncs unless its slug is listed in include, because instructions
+ * steer the agent on every matching file while docs sit inert until read.
+ * Slugs are stable across upstream file renames; filename-form entries
+ * ("8fold-<Slug>.instructions.md") are migration defects — warned about and
+ * never matched. On this surface exclude is the acknowledgement list: it
+ * silences the new-upstream warning for a slug the consumer has decided not
+ * to take. Unlisted upstream slugs warn on every run so a static include
+ * list cannot silently miss new upstream content.
  */
 final class Config
 {
@@ -85,6 +99,8 @@ final class Config
     }
 
     /**
+     * The docs surface filter, keyed by filename.
+     *
      * @param array<string, string> $canonical upstream filename => payload
      * @return array<string, string>
      */
@@ -105,6 +121,41 @@ final class Config
     }
 
     /**
+     * The instructions surface filter, keyed by slug under strict opt-in:
+     * an absent include list syncs nothing.
+     *
+     * @param array<string, array{filename: string, payload: string, origin: string}> $bySlug
+     * @return array<string, array{filename: string, payload: string, origin: string}>
+     */
+    public function filterInstructions(array $bySlug): array
+    {
+        $include = $this->surfaces['instructions']['include'] ?? null;
+        if ($include === null) {
+            return [];
+        }
+
+        $filtered = [];
+        foreach ($bySlug as $slug => $entry) {
+            if (in_array($slug, $include, true)) {
+                $filtered[$slug] = $entry;
+            }
+        }
+
+        return $filtered;
+    }
+
+    /**
+     * The slugs the consumer includes on the instructions surface (raw list,
+     * for the analyzer cross-check and prunable computation).
+     *
+     * @return list<string>
+     */
+    public function includedSlugs(): array
+    {
+        return $this->surfaces['instructions']['include'] ?? [];
+    }
+
+    /**
      * @return list<string>
      */
     public function excludedNames(string $surface): array
@@ -114,11 +165,14 @@ final class Config
 
     /**
      * Warnings about the config's relationship to the upstream file set:
-     * listed names no upstream file provides, and — when an include list is
-     * present — upstream files covered by neither list, so a static include
-     * list cannot silently miss new upstream content.
+     * listed names no upstream file provides, and upstream files covered by
+     * neither list, so a static include list cannot silently miss new
+     * upstream content. The instructions surface is keyed by slug and strict
+     * opt-in: with no include list the one warning is the opt-in guidance;
+     * with one, every unlisted upstream slug warns.
      *
-     * @param array<string, string> $upstream upstream filename => payload
+     * @param array<string, mixed> $upstream upstream filename => payload (docs)
+     *     or slug => entry (instructions)
      * @return list<string>
      */
     public function diagnostics(string $surface, array $upstream): array
@@ -126,19 +180,26 @@ final class Config
         $include = $this->surfaces[$surface]['include'] ?? [];
         $exclude = $this->surfaces[$surface]['exclude'] ?? [];
 
+        $unit = ($surface === 'instructions') ? 'slug' : 'file';
         $warnings = [];
         foreach (array_merge($include, $exclude) as $name) {
             if (array_key_exists($name, $upstream) === false) {
-                $warnings[] = 'extra.efqs-agents.' . $surface . ' lists unknown file "' . $name . '"';
+                $warnings[] = 'extra.efqs-agents.' . $surface . ' lists unknown ' . $unit . ' "' . $name . '"';
             }
         }
 
         $hasInclude = ($this->surfaces[$surface]['include'] ?? null) !== null;
+        if (($surface === 'instructions') && ($hasInclude === false)) {
+            $warnings[] = 'instructions sync is strict opt-in: no instruction files sync until'
+                . ' their slugs are listed in extra.efqs-agents.instructions.include';
+            return $warnings;
+        }
+
         if ($hasInclude) {
             foreach (array_keys($upstream) as $name) {
                 $covered = in_array($name, $include, true) || in_array($name, $exclude, true);
                 if ($covered === false) {
-                    $warnings[] = 'unlisted upstream file "' . $name
+                    $warnings[] = 'unlisted upstream ' . $unit . ' "' . $name
                         . '" (add it to include or exclude in extra.efqs-agents.' . $surface . ')';
                 }
             }
@@ -180,6 +241,10 @@ final class Config
             }
 
             $names = array_values(array_filter($setting, is_string(...)));
+            if ($name === 'instructions') {
+                [$names, $migrationWarnings] = self::slugEntries($option, $names);
+                $warnings = array_merge($warnings, $migrationWarnings);
+            }
             if ($option === 'include') {
                 $surface = ['include' => $names, 'exclude' => $surface['exclude']];
                 continue;
@@ -189,5 +254,31 @@ final class Config
         }
 
         return [$surface, $warnings];
+    }
+
+    /**
+     * Drops filename-form instructions entries with a migration warning for
+     * each; instructions config is keyed by slug.
+     *
+     * @param list<string> $names
+     * @return array{0: list<string>, 1: list<string>}
+     */
+    private static function slugEntries(string $option, array $names): array
+    {
+        $kept = [];
+        $warnings = [];
+        foreach ($names as $entry) {
+            if (str_ends_with($entry, '.md')) {
+                $warnings[] = 'extra.efqs-agents.instructions.' . $option . ' entry "' . $entry
+                    . '" names a filename; instructions config is keyed by slug'
+                    . ' ("MagicMethodsMustNotBeCalledDirectly", not'
+                    . ' "8fold-MagicMethodsMustNotBeCalledDirectly.instructions.md")'
+                    . ' — the entry does not match anything';
+                continue;
+            }
+            $kept[] = $entry;
+        }
+
+        return [$kept, $warnings];
     }
 }

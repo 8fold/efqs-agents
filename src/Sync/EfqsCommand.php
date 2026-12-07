@@ -16,15 +16,18 @@ final class EfqsCommand
 
         Usage:
           efqs sync-docs [--check] [--force] [target-root]
-          efqs sync-instructions [--check] [--force] [target-root]
+          efqs sync-instructions [--check] [--force] [--prune] [target-root]
 
         sync-docs         Sync package docs into <target-root>/docs/8fold/.
         sync-instructions Sync convention and operational instructions into
                           <target-root>/.github/instructions/ as
-                          8fold-<Name>.instructions.md.
+                          8fold-<Name>.instructions.md. Strict opt-in: nothing
+                          syncs until slugs are listed in
+                          extra.efqs-agents.instructions.include.
 
         --check   Report drift and exit 1 without writing (for CI).
         --force   Overwrite locally modified synced files.
+        --prune   Remove synced files the config no longer includes.
 
         Choose what syncs via "extra"."efqs-agents" in the consumer's
         composer.json; see the package README.
@@ -52,6 +55,7 @@ final class EfqsCommand
         $arguments = array_slice($argv, 1);
         $check = in_array('--check', $arguments, true);
         $force = in_array('--force', $arguments, true);
+        $prune = in_array('--prune', $arguments, true);
         $arguments = array_values(
             array_filter($arguments, fn (string $a): bool => str_starts_with($a, '--') === false)
         );
@@ -78,19 +82,74 @@ final class EfqsCommand
                 $force,
                 $check,
             ),
-            'sync-instructions' => self::syncSurface(
+            'sync-instructions' => self::syncInstructions(
                 $sync,
                 $config,
-                'instructions',
-                '.github/instructions',
                 Sources::instructions($packageRoot),
-                $targetRoot . '/.github/instructions',
+                $targetRoot,
                 $mode,
                 $force,
                 $check,
+                $prune,
             ),
             default => self::usage($command),
         };
+    }
+
+    /**
+     * The instructions surface under strict opt-in: the upstream map is keyed
+     * by slug, config filters by slug, FileSync receives the flattened
+     * filename => payload map plus the filenames of upstream files the config
+     * does not include (prunable). The analyzer cross-check audits the triple
+     * registration — analyzers, sniffs, synced instructions — as warnings.
+     *
+     * @param array<string, array{filename: string, payload: string, origin: string}> $bySlug
+     * @param FileSync::WRITE|FileSync::CHECK $mode
+     */
+    private function syncInstructions(
+        FileSync $sync,
+        Config $config,
+        array $bySlug,
+        string $targetRoot,
+        string $mode,
+        bool $force,
+        bool $check,
+        bool $prune
+    ): int {
+        $include = $config->includedSlugs();
+        $exclude = $config->excludedNames('instructions');
+        $warnings = array_merge(
+            $config->warnings(),
+            $config->diagnostics('instructions', $bySlug),
+            AnalyzerRegistrations::crossCheck($targetRoot, $bySlug, $include, $exclude),
+        );
+        foreach ($warnings as $warning) {
+            self::line('config warning: ' . $warning);
+        }
+
+        $canonical = [];
+        foreach ($config->filterInstructions($bySlug) as $entry) {
+            $canonical[$entry['filename']] = $entry['payload'];
+        }
+
+        $prunable = [];
+        foreach ($bySlug as $slug => $entry) {
+            if (in_array($slug, $include, true) === false) {
+                $prunable[] = $entry['filename'];
+            }
+        }
+
+        $result = $sync->sync(
+            $canonical,
+            $targetRoot . '/.github/instructions',
+            $mode,
+            $force,
+            [],
+            $prunable,
+            $prune,
+        );
+
+        return self::report('.github/instructions', $result, $check);
     }
 
     /**
@@ -129,6 +188,8 @@ final class EfqsCommand
      *     skipped: list<string>,
      *     foreign: list<string>,
      *     stale: list<string>,
+     *     prunable: list<string>,
+     *     pruned: list<string>,
      *     drifted: list<string>
      * } $result
      */
@@ -150,11 +211,18 @@ final class EfqsCommand
             }
             self::line($verb . $surface . '/' . $name);
         }
+        foreach ($result['prunable'] as $name) {
+            self::line('prunable (not in include; --prune to remove): ' . $surface . '/' . $name);
+        }
+        foreach ($result['pruned'] as $name) {
+            self::line('pruned: ' . $surface . '/' . $name);
+        }
         foreach ($result['drifted'] as $name) {
             self::line('drifted: ' . $surface . '/' . $name);
         }
 
-        $drift = count($result['drifted']) + count($result['stale']) + count($result['skipped']);
+        $drift = count($result['drifted']) + count($result['stale'])
+            + count($result['skipped']) + count($result['prunable']);
         if ($check && $drift > 0) {
             self::line('sync check failed: ' . $drift . ' file(s) out of sync.');
             return 1;

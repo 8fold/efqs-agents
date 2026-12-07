@@ -64,8 +64,16 @@ final class SourcesTest extends TestCase
 
         parent::assertSame(
             [
-                '8fold-Standalone.instructions.md' => "# Standalone\n",
-                '8fold-graphify.instructions.md' => "# Graph\n",
+                'Standalone' => [
+                    'filename' => '8fold-Standalone.instructions.md',
+                    'payload' => "# Standalone\n",
+                    'origin' => 'convention',
+                ],
+                'graphify' => [
+                    'filename' => '8fold-graphify.instructions.md',
+                    'payload' => "# Graph\n",
+                    'origin' => 'operational',
+                ],
             ],
             $map,
         );

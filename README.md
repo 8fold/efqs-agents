@@ -31,40 +31,50 @@ vendor/bin/efqs sync-docs           # docs/ into docs/8fold/
 vendor/bin/efqs sync-instructions   # conventions/ and instructions/ into .github/instructions/ as 8fold-<Name>.instructions.md
 vendor/bin/efqs sync-docs --check   # CI freshness check; exit 1 on drift
 vendor/bin/efqs sync-docs --force   # overwrite locally modified synced files
+vendor/bin/efqs sync-instructions --prune   # remove synced instructions your config no longer includes
 ```
 
 Each synced file carries a first-line header recording the package version and a sha256 of its payload. A file you have not modified since its last sync accepts updates cleanly; a locally modified file is skipped with a warning unless `--force` is given. Files without the header are never touched.
 
 ### Choosing what to sync
 
-By default every canonical file syncs. To choose, add an `extra.efqs-agents` section to your composer.json with per-surface `include` and `exclude` lists:
+The two surfaces have different defaults, because their content behaves differently: synced docs sit in `docs/8fold/` until someone reads them, while synced instructions steer the agent on every matching file. Docs are default-include-all; instructions are **strict opt-in** — nothing syncs until its slug is listed:
 
 ```json
 "extra": {
     "efqs-agents": {
         "docs": { "exclude": ["git-workflow-and-change-classification.md"] },
-        "instructions": { "include": ["8fold-ClassesShouldBeStandalone.instructions.md"] }
+        "instructions": {
+            "include": ["ClassesShouldBeStandalone", "graphify"],
+            "exclude": ["ClassesMustBeFinal"]
+        }
     }
 }
 ```
 
-A file syncs when it is not excluded and — when `include` is present — included:
+Docs are keyed by filename. Instructions are keyed by **slug** — the convention directory name (`ClassesShouldBeStandalone`) or the operational file's basename (`graphify`) — stable across upstream file renames. Filename-form entries (`8fold-<Slug>.instructions.md`) warn and match nothing.
 
-| Config state (per surface) | Synced | Warnings |
+Instructions behavior:
+
+| Config state | Synced | Warnings |
 | :--- | :--- | :--- |
-| No `docs`/`instructions` key | Everything | None |
-| `exclude` only | Everything but the excluded | None |
-| `include` only | Listed only | Unlisted upstream files |
-| `include` + `exclude` | Listed, minus excluded (exclude wins) | Unlisted upstream files |
-| `include: []` | Nothing | Every upstream file unlisted |
+| No `instructions` key, or no `include` | Nothing | The strict opt-in guidance |
+| `include` only | Listed slugs only | Unlisted upstream slugs |
+| `include` + `exclude` | Listed slugs | None for excluded slugs — `exclude` is the acknowledgement list for upstream slugs you have decided not to take |
 
-Exclusion is policy: excluded files are skipped even under `--force`, and an already-synced excluded file is left in place rather than swept as stale. The binary warns on config keys it does not recognize, on listed names no upstream file provides, and — with an `include` list — on new upstream files covered by neither list, so a static include list cannot silently miss new content. Warnings never fail `--check`; only real drift does.
+On the instructions surface the config is the complete source of truth: a synced file whose slug leaves the include list is reported as `prunable`, counts as drift under `--check`, and is removed under `--prune`. This closes the silent-stranding failure of earlier versions, where an excluded-but-previously-synced instruction stayed on disk invisibly.
+
+Docs behavior is unchanged: a doc syncs when it is not excluded and — when `include` is present — included. Exclusion is policy there: excluded docs are skipped even under `--force`, and an already-synced excluded doc is left in place rather than swept as stale.
+
+The binary also cross-checks the instructions include list against the analyzers: a convention registered in `phpstan.neon` (`Eightfold\EfqsRules\<Slug>\PHPStanRule`) or `phpcs.xml` (`EfqsPHPCS.<Category>.<Slug>`) without its instruction included warns, as does a synced convention instruction with no registered analyzer — the triple registration becomes an adoption audit. Warnings never fail `--check`; only real drift does.
+
+**Migrating from pre-0.4.0:** list the slugs you want in `instructions.include`, then run `vendor/bin/efqs sync-instructions --prune` once to sweep everything else.
 
 ### Tooling posture
 
 Synced content is layered. Core docs and conventions are tooling-agnostic: nothing in them references any consumer-side tool. Tooling-specific operational content ships as clearly named, separately excludable layers, written defensively so they self-neutralize when the tool is absent. 8fold repositories are the default consumers and take the full set; consumers not adopting a tool exclude its layer with one line in the content map above, so adopting this package never obligates anyone to adopt 8fold's toolchain.
 
-8fold's default toolchain includes a [graphify](https://github.com/Graphify-Labs/graphify) knowledge graph, and the package ships the matching operational instructions as part of `sync-instructions`: `8fold-graphify.instructions.md` carries graph-first navigation and a two-track refresh — AST-only refreshes ride every commit at no API cost, while token-spending semantic extraction is human-gated and on-demand, never agent-initiated. Every rule is written defensively — it self-neutralizes when `graphify-out/graph.json` is absent — so a zero-config sync is inert for consumers without a knowledge graph, and consumers who never intend to adopt one can exclude the file via the content map above.
+8fold's default toolchain includes a [graphify](https://github.com/Graphify-Labs/graphify) knowledge graph, and the package ships the matching operational instructions as part of `sync-instructions`: the `graphify` slug carries graph-first navigation and a two-track refresh — AST-only refreshes ride every commit at no API cost, while token-spending semantic extraction is human-gated and on-demand, never agent-initiated. Every rule is written defensively — it self-neutralizes when `graphify-out/graph.json` is absent — and under strict opt-in a consumer takes the file only by listing the `graphify` slug, so adopting this package never obligates anyone to adopt 8fold's toolchain.
 
 ## 8fold Conventions
 

@@ -46,11 +46,96 @@ final class ConfigTest extends TestCase
     #[Test]
     public function an_absent_surface_key_syncs_everything_for_that_surface(): void
     {
-        $this->writeComposer('{"extra": {"efqs-agents": {"instructions": {"exclude": ["beta.md"]}}}}');
+        $this->writeComposer('{"extra": {"efqs-agents": {"instructions": {"exclude": ["Beta"]}}}}');
 
         $config = Config::load($this->target());
         parent::assertSame(self::UPSTREAM, $config->filter('docs', self::UPSTREAM));
-        parent::assertSame(['beta.md'], $config->excludedNames('instructions'));
+        parent::assertSame(['Beta'], $config->excludedNames('instructions'));
+    }
+
+    /**
+     * @var array<string, array{filename: string, payload: string, origin: string}>
+     */
+    private const array INSTRUCTION_UPSTREAM = [
+        'Alpha' => [
+            'filename' => '8fold-Alpha.instructions.md',
+            'payload' => "# Alpha\n",
+            'origin' => 'convention',
+        ],
+        'Beta' => [
+            'filename' => '8fold-Beta.instructions.md',
+            'payload' => "# Beta\n",
+            'origin' => 'convention',
+        ],
+        'graphify' => [
+            'filename' => '8fold-graphify.instructions.md',
+            'payload' => "# Graph\n",
+            'origin' => 'operational',
+        ],
+    ];
+
+    #[Test]
+    public function instructions_sync_nothing_without_an_include_list(): void
+    {
+        $config = Config::load($this->target());
+
+        parent::assertSame([], $config->filterInstructions(self::INSTRUCTION_UPSTREAM));
+        parent::assertSame(
+            [
+                'instructions sync is strict opt-in: no instruction files sync until'
+                . ' their slugs are listed in extra.efqs-agents.instructions.include',
+            ],
+            $config->diagnostics('instructions', self::INSTRUCTION_UPSTREAM),
+        );
+    }
+
+    #[Test]
+    public function instructions_include_lists_slugs(): void
+    {
+        $this->writeComposer('{"extra": {"efqs-agents": {"instructions": {"include": ["Alpha"]}}}}');
+
+        $config = Config::load($this->target());
+        parent::assertSame(
+            ['Alpha' => self::INSTRUCTION_UPSTREAM['Alpha']],
+            $config->filterInstructions(self::INSTRUCTION_UPSTREAM),
+        );
+        parent::assertSame(['Alpha'], $config->includedSlugs());
+        parent::assertSame(
+            [
+                'unlisted upstream slug "Beta" (add it to include or exclude in extra.efqs-agents.instructions)',
+                'unlisted upstream slug "graphify"'
+                . ' (add it to include or exclude in extra.efqs-agents.instructions)',
+            ],
+            $config->diagnostics('instructions', self::INSTRUCTION_UPSTREAM),
+        );
+    }
+
+    #[Test]
+    public function filename_form_instruction_entries_warn_and_match_nothing(): void
+    {
+        $composer = '{"extra": {"efqs-agents": {"instructions":'
+            . ' {"include": ["8fold-Alpha.instructions.md"]}}}}';
+        $this->writeComposer($composer);
+
+        $config = Config::load($this->target());
+        parent::assertSame([], $config->includedSlugs());
+        parent::assertSame([], $config->filterInstructions(self::INSTRUCTION_UPSTREAM));
+        parent::assertStringContainsString(
+            'keyed by slug',
+            $config->warnings()[0] ?? '',
+        );
+    }
+
+    #[Test]
+    public function unknown_instruction_slugs_warn(): void
+    {
+        $composer = '{"extra": {"efqs-agents": {"instructions":'
+            . ' {"include": ["Alpha", "Nope"], "exclude": ["Missing"]}}}}';
+        $this->writeComposer($composer);
+
+        $diagnostics = Config::load($this->target())->diagnostics('instructions', self::INSTRUCTION_UPSTREAM);
+        parent::assertContains('extra.efqs-agents.instructions lists unknown slug "Nope"', $diagnostics);
+        parent::assertContains('extra.efqs-agents.instructions lists unknown slug "Missing"', $diagnostics);
     }
 
     #[Test]

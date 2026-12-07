@@ -23,14 +23,16 @@ final class Sources
     }
 
     /**
-     * The instructions surface: each convention's instructions.md becomes
-     * 8fold-<Convention>.instructions.md in the consumer's instruction
-     * directory, and each package-level operational instruction
-     * (instructions/<name>.md) becomes 8fold-<name>.instructions.md (flat
-     * with a prefix; nested instruction directories are not guaranteed to
-     * load). A collision between the two source sets is a build error.
+     * The instructions surface, keyed by stable slug rather than derived
+     * filename: each convention's instructions.md keys under its convention
+     * directory name (the slug consumers list in extra.efqs-agents config),
+     * and each package-level operational instruction (instructions/<name>.md)
+     * keys under <name>. Filenames stay derived (8fold-<Slug>.instructions.md,
+     * flat with a prefix; nested instruction directories are not guaranteed
+     * to load). A filename collision between the two source sets is a build
+     * error.
      *
-     * @return array<string, string>
+     * @return array<string, array{filename: string, payload: string, origin: 'convention'|'operational'}>
      */
     public static function instructions(string $packageRoot): array
     {
@@ -41,8 +43,12 @@ final class Sources
 
         $canonical = [];
         foreach ($files as $path) {
-            $convention = basename(dirname($path));
-            $canonical['8fold-' . $convention . '.instructions.md'] = self::read($path);
+            $slug = basename(dirname($path));
+            $canonical[$slug] = [
+                'filename' => '8fold-' . $slug . '.instructions.md',
+                'payload' => self::read($path),
+                'origin' => 'convention',
+            ];
         }
 
         $operational = glob($packageRoot . '/instructions/*.md');
@@ -50,13 +56,25 @@ final class Sources
             throw new RuntimeException('Unable to read instructions under: ' . $packageRoot);
         }
 
-        $taken = array_change_key_case($canonical, CASE_LOWER);
+        $taken = [];
+        foreach ($canonical as $entry) {
+            $taken[strtolower($entry['filename'])] = true;
+        }
+
         foreach ($operational as $path) {
-            $name = '8fold-' . basename($path);
-            if (array_key_exists(strtolower($name), $taken)) {
-                throw new RuntimeException('Instruction name collision: ' . $name);
+            $slug = preg_replace('/(\.instructions)?\.md$/', '', basename($path));
+            if ($slug === null) {
+                throw new RuntimeException('Unable to derive an instruction slug from: ' . $path);
             }
-            $canonical[$name] = self::read($path);
+            $filename = '8fold-' . $slug . '.instructions.md';
+            if (array_key_exists(strtolower($filename), $taken)) {
+                throw new RuntimeException('Instruction name collision: ' . $filename);
+            }
+            $canonical[$slug] = [
+                'filename' => $filename,
+                'payload' => self::read($path),
+                'origin' => 'operational',
+            ];
         }
 
         return $canonical;

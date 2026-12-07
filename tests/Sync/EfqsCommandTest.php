@@ -79,12 +79,91 @@ final class EfqsCommandTest extends TestCase
     #[Test]
     public function check_mode_passes_on_a_clean_tree(): void
     {
+        $this->writeConsumerFile(
+            'composer.json',
+            '{"name": "scratch/consumer", "extra": {"efqs-agents": {"instructions":'
+            . ' {"include": ["Alpha", "ops"], "exclude": []}}}}',
+        );
         $this->runCommand(['efqs', 'sync-instructions', $this->consumer()]);
         $exit = $this->runCommand(['efqs', 'sync-instructions', '--check', $this->consumer()]);
 
         parent::assertSame(0, $exit);
         parent::assertContains('sync check passed.', $this->lines);
         parent::assertFileExists($this->consumer() . '/.github/instructions/8fold-ops.instructions.md');
+    }
+
+    #[Test]
+    public function instructions_are_strict_opt_in_without_an_include_list(): void
+    {
+        $exit = $this->runCommand(['efqs', 'sync-instructions', $this->consumer()]);
+
+        parent::assertSame(0, $exit);
+        parent::assertContains(
+            'config warning: instructions sync is strict opt-in: no instruction files sync until'
+            . ' their slugs are listed in extra.efqs-agents.instructions.include',
+            $this->lines,
+        );
+        parent::assertFileDoesNotExist(
+            $this->consumer() . '/.github/instructions/8fold-Alpha.instructions.md',
+        );
+    }
+
+    #[Test]
+    public function unlisted_synced_instructions_are_prunable_then_pruned(): void
+    {
+        $includeBoth = '{"name": "scratch/consumer", "extra": {"efqs-agents": {"instructions":'
+            . ' {"include": ["Alpha", "ops"]}}}}';
+        $this->writeConsumerFile('composer.json', $includeBoth);
+        $this->runCommand(['efqs', 'sync-instructions', $this->consumer()]);
+        parent::assertFileExists($this->consumer() . '/.github/instructions/8fold-ops.instructions.md');
+
+        $includeAlphaOnly = '{"name": "scratch/consumer", "extra": {"efqs-agents": {"instructions":'
+            . ' {"include": ["Alpha"], "exclude": ["ops"]}}}}';
+        $this->writeConsumerFile('composer.json', $includeAlphaOnly);
+
+        $this->runCommand(['efqs', 'sync-instructions', $this->consumer()]);
+        parent::assertContains(
+            'prunable (not in include; --prune to remove): .github/instructions/8fold-ops.instructions.md',
+            $this->lines,
+        );
+        parent::assertFileExists($this->consumer() . '/.github/instructions/8fold-ops.instructions.md');
+
+        $checked = $this->runCommand(['efqs', 'sync-instructions', '--check', $this->consumer()]);
+        parent::assertSame(1, $checked);
+
+        $this->runCommand(['efqs', 'sync-instructions', '--prune', $this->consumer()]);
+        parent::assertContains('pruned: .github/instructions/8fold-ops.instructions.md', $this->lines);
+        parent::assertFileDoesNotExist($this->consumer() . '/.github/instructions/8fold-ops.instructions.md');
+    }
+
+    #[Test]
+    public function analyzer_registrations_cross_check_against_the_include_list(): void
+    {
+        $this->writeConsumerFile('composer.json', '{"name": "scratch/consumer"}');
+        $this->writeConsumerFile(
+            'phpcs.xml',
+            '<?xml version="1.0"?><ruleset><rule ref="EfqsPHPCS.Classes.Alpha"/></ruleset>',
+        );
+
+        $this->runCommand(['efqs', 'sync-instructions', $this->consumer()]);
+        parent::assertContains(
+            'config warning: analyzer cross-check: convention "Alpha" is registered in phpstan.neon'
+            . ' or phpcs.xml but its instruction is not synced'
+            . ' (add its slug to extra.efqs-agents.instructions.include or exclude)',
+            $this->lines,
+        );
+
+        $include = '{"name": "scratch/consumer", "extra": {"efqs-agents": {"instructions":'
+            . ' {"include": ["Alpha", "ops"]}}}}';
+        $this->writeConsumerFile('composer.json', $include);
+        $this->writeConsumerFile('phpcs.xml', '<?xml version="1.0"?><ruleset></ruleset>');
+
+        $this->runCommand(['efqs', 'sync-instructions', $this->consumer()]);
+        parent::assertContains(
+            'config warning: analyzer cross-check: instruction "Alpha" syncs but no analyzer rule'
+            . ' for it is registered in phpstan.neon or phpcs.xml',
+            $this->lines,
+        );
     }
 
     #[Test]

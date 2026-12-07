@@ -20,6 +20,10 @@ use RuntimeException;
  * - local files carrying a sync header with no canonical counterpart are
  *   stale: removed on sync, reported in check mode — unless the consumer's
  *   config excludes them, in which case they are not managed by sync at all.
+ * - local files carrying a sync header whose upstream file exists but is not
+ *   included by the consumer's config are prunable: reported on every run,
+ *   counted as drift in check mode, and removed only under --prune (the
+ *   config is the complete source of truth; prune is the sweep).
  */
 final class FileSync
 {
@@ -37,11 +41,15 @@ final class FileSync
      * @param self::WRITE|self::CHECK $mode
      * @param list<string> $excluded filenames the consumer's config excludes;
      *     never written and never swept as stale
+     * @param list<string> $prunable filenames with an upstream counterpart the
+     *     consumer's config does not include; swept only when $prune is set
      * @return array{
      *     written: list<string>,
      *     skipped: list<string>,
      *     foreign: list<string>,
      *     stale: list<string>,
+     *     prunable: list<string>,
+     *     pruned: list<string>,
      *     drifted: list<string>
      * }
      */
@@ -50,13 +58,17 @@ final class FileSync
         string $targetDirectory,
         string $mode,
         bool $force,
-        array $excluded = []
+        array $excluded = [],
+        array $prunable = [],
+        bool $prune = false
     ): array {
         $result = [
             'written' => [],
             'skipped' => [],
             'foreign' => [],
             'stale' => [],
+            'prunable' => [],
+            'pruned' => [],
             'drifted' => [],
         ];
 
@@ -67,6 +79,16 @@ final class FileSync
         }
 
         foreach ($this->localSyncedFiles($targetDirectory) as $name) {
+            if (in_array($name, $prunable, true)) {
+                if (($prune) && ($mode === self::WRITE)) {
+                    unlink($targetDirectory . '/' . $name);
+                    $result['pruned'][] = $name;
+                    continue;
+                }
+                $result['prunable'][] = $name;
+                continue;
+            }
+
             $managed = (array_key_exists($name, $canonical) === false)
                 && (in_array($name, $excluded, true) === false);
             if ($managed) {
@@ -86,6 +108,8 @@ final class FileSync
      *     skipped: list<string>,
      *     foreign: list<string>,
      *     stale: list<string>,
+     *     prunable: list<string>,
+     *     pruned: list<string>,
      *     drifted: list<string>
      * } $result
      */
@@ -147,6 +171,8 @@ final class FileSync
      *     skipped: list<string>,
      *     foreign: list<string>,
      *     stale: list<string>,
+     *     prunable: list<string>,
+     *     pruned: list<string>,
      *     drifted: list<string>
      * } $result
      */

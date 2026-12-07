@@ -114,6 +114,47 @@ final class FileSyncTest extends TestCase
     }
 
     #[Test]
+    public function prunable_files_are_reported_but_left_in_place_without_the_prune_flag(): void
+    {
+        $this->sync(['guide.md' => "# Guide\n", 'old.md' => "# Old\n"], 'v1.0.0');
+
+        $result = $this->sync(['guide.md' => "# Guide\n"], 'v1.0.0', prunable: ['old.md']);
+
+        parent::assertSame(['old.md'], $result['prunable']);
+        parent::assertSame([], $result['stale']);
+        parent::assertFileExists($this->directory . '/old.md');
+    }
+
+    #[Test]
+    public function prunable_files_are_removed_under_prune(): void
+    {
+        $this->sync(['guide.md' => "# Guide\n", 'old.md' => "# Old\n"], 'v1.0.0');
+
+        $result = $this->sync(['guide.md' => "# Guide\n"], 'v1.0.0', prunable: ['old.md'], prune: true);
+
+        parent::assertSame(['old.md'], $result['pruned']);
+        parent::assertSame([], $result['prunable']);
+        parent::assertFileDoesNotExist($this->directory . '/old.md');
+    }
+
+    #[Test]
+    public function check_mode_reports_prunable_without_removing(): void
+    {
+        $this->sync(['guide.md' => "# Guide\n", 'old.md' => "# Old\n"], 'v1.0.0');
+
+        $check = $this->sync(
+            ['guide.md' => "# Guide\n"],
+            'v1.0.0',
+            mode: FileSync::CHECK,
+            prunable: ['old.md'],
+        );
+
+        parent::assertSame(['old.md'], $check['prunable']);
+        parent::assertSame([], $check['pruned']);
+        parent::assertFileExists($this->directory . '/old.md');
+    }
+
+    #[Test]
     public function check_mode_reports_without_writing(): void
     {
         $result = $this->sync(['guide.md' => "# Guide\n"], 'v1.0.0', mode: FileSync::CHECK);
@@ -138,11 +179,14 @@ final class FileSyncTest extends TestCase
     /**
      * @param array<string, string> $canonical
      * @param FileSync::WRITE|FileSync::CHECK $mode
+     * @param list<string> $prunable
      * @return array{
      *     written: list<string>,
      *     skipped: list<string>,
      *     foreign: list<string>,
      *     stale: list<string>,
+     *     prunable: list<string>,
+     *     pruned: list<string>,
      *     drifted: list<string>
      * }
      */
@@ -150,9 +194,11 @@ final class FileSyncTest extends TestCase
         array $canonical,
         string $version,
         string $mode = FileSync::WRITE,
-        bool $force = false
+        bool $force = false,
+        array $prunable = [],
+        bool $prune = false
     ): array {
-        return (new FileSync($version))->sync($canonical, $this->target(), $mode, $force);
+        return (new FileSync($version))->sync($canonical, $this->target(), $mode, $force, [], $prunable, $prune);
     }
 
     private function target(): string
