@@ -77,8 +77,8 @@ final class SourcesTest extends TestCase
         $this->write('conventions/graphify/instructions.md', "# Convention\n");
         $this->write('instructions/Graphify.instructions.md', "# Operational\n");
 
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Instruction name collision: 8fold-Graphify.instructions.md');
+        parent::expectException(RuntimeException::class);
+        parent::expectExceptionMessage('Instruction name collision: 8fold-Graphify.instructions.md');
 
         Sources::instructions($this->target());
     }
