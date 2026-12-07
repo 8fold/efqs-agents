@@ -34,7 +34,7 @@ Alters observable behavior, public APIs, CLI signatures, default configurations,
   - `feat:`, `fix:`, `perf:` Observable capabilities or contract updates (**Re-engineering**).
   - `docs:`, `test:`, `chore:` Maintenance, verification, or documentation.
   - `BREAKING CHANGE:` footer for breaking contract changes.
-- **PR Template Compliance:** Inspect [the pull request template](../../../.github/pull_request_template.md), complete all required sections, and classify each meaningful change in the PR body.
+- **PR Template Compliance:** When the repository has a pull request template (`.github/pull_request_template.md`), complete all required sections, and classify each meaningful change in the PR body.
 
 ---
 
@@ -45,4 +45,4 @@ Alters observable behavior, public APIs, CLI signatures, default configurations,
 3. **Merging Is User-Controlled:** Merge only when the user explicitly directs it. "Finish", "wrap up", and passing CI runs are not merge instructions.
 4. **Commit and Push the Session Branch:** Keep the remote branch updated after each commit. Do not commit directly to `main` unless explicitly directed by the user.
 5. **Leave Shared Environments Untouched:** Do not modify files outside the session's checkout without explicit direction. This includes shared server configs, global host settings, and shared symlinks. Report configuration mismatches rather than editing tool-generated configs directly.
-6. **Follow Triage Policy:** Backlog audits and next-work recommendations follow the [Issue Triage Protocol](https://github.com/8fold/efqs-mono/blob/main/docs/issue-triage.md) (canonical home: 8fold/php-repo-skeleton, synced to consuming repositories). Triage recommendations do not authorize repository or issue modifications without user confirmation.
+6. **Follow Triage Policy:** Backlog audits and next-work recommendations follow the [Issue Triage Protocol](https://github.com/8fold/php-repo-skeleton/blob/main/docs/issue-triage.md) (canonical home: 8fold/php-repo-skeleton, synced to consuming repositories). Triage recommendations do not authorize repository or issue modifications without user confirmation.
