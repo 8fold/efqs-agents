@@ -64,11 +64,11 @@ Exclusion is policy: excluded files are skipped even under `--force`, and an alr
 
 Synced content is layered. Core docs and conventions are tooling-agnostic: nothing in them references any consumer-side tool. Tooling-specific operational content ships as clearly named, separately excludable layers, written defensively so they self-neutralize when the tool is absent. 8fold repositories are the default consumers and take the full set; consumers not adopting a tool exclude its layer with one line in the content map above, so adopting this package never obligates anyone to adopt 8fold's toolchain.
 
-8fold's default toolchain includes a [graphify](https://github.com/Graphify-Labs/graphify) knowledge graph with a two-track refresh: an AST-only refresh rides every commit (no API cost), while semantic extraction runs in explicit, batched refreshes. Synced files are exempt from semantic extraction in either track — their first-line sync header marks them as verbatim copies already indexed at their canonical home here. Consumers maintaining a knowledge graph can adopt the same exemption in their own agent instructions:
+8fold's default toolchain includes a [graphify](https://github.com/Graphify-Labs/graphify) knowledge graph with a two-track refresh: an AST-only refresh rides every commit (no API cost), while semantic extraction runs in explicit, batched refreshes. The two synced surfaces have different retrieval channels, and the extraction posture follows the channel. Synced instruction files auto-load into agent context on matching turns, so extraction adds no retrieval value; the 8fold default exempts them. Synced docs (`docs/8fold/`) do not auto-load — the graph is their discovery path, and extraction is incremental by content hash, a one-time cost per change. Consumers maintaining a knowledge graph can adopt the same exemption in their own agent instructions:
 
-> Files whose first line carries a sync header (`Synced from <package> vX (sha256:…)`) are derived copies indexed upstream; skip semantic extraction for them during doc-node refreshes.
+> Files carrying a first-line sync header (`Synced from <package> vX (sha256:…)`) under `.github/instructions/` auto-load into agent context; skip semantic extraction for them during doc-node refreshes.
 
-The exemption keys on the header pattern, not on package or organization names, so it serves any consumer of any sync-capable package.
+The exemption keys on the header pattern and instructions path, not on package or organization names, so it serves any consumer of any sync-capable package.
 
 ## 8fold Conventions
 
