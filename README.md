@@ -64,13 +64,7 @@ Exclusion is policy: excluded files are skipped even under `--force`, and an alr
 
 Synced content is layered. Core docs and conventions are tooling-agnostic: nothing in them references any consumer-side tool. Tooling-specific operational content ships as clearly named, separately excludable layers, written defensively so they self-neutralize when the tool is absent. 8fold repositories are the default consumers and take the full set; consumers not adopting a tool exclude its layer with one line in the content map above, so adopting this package never obligates anyone to adopt 8fold's toolchain.
 
-8fold's default toolchain includes a [graphify](https://github.com/Graphify-Labs/graphify) knowledge graph, and the package ships the matching operational instructions as part of `sync-instructions`: `8fold-graphify.instructions.md` carries graph-first navigation, a two-track refresh (AST-only rides every commit at no API cost; semantic extraction runs in explicit, batched refreshes), and the derived-content exemption below. Every rule is written defensively — it self-neutralizes when `graphify-out/graph.json` is absent — so a zero-config sync is inert for consumers without a knowledge graph, and consumers who never intend to adopt one can exclude the file via the content map above.
-
-The two synced surfaces have different retrieval channels, and the extraction posture follows the channel. Synced instruction files auto-load into agent context on matching turns, so extraction adds no retrieval value; the 8fold default exempts them. Synced docs (`docs/8fold/`) do not auto-load — the graph is their discovery path, and extraction is incremental by content hash, a one-time cost per change. Consumers maintaining a knowledge graph can adopt the same exemption in their own agent instructions:
-
-> Files carrying a first-line sync header (`Synced from <package> vX (sha256:…)`) under `.github/instructions/` auto-load into agent context; skip semantic extraction for them during doc-node refreshes.
-
-The exemption keys on the header pattern and instructions path, not on package or organization names, so it serves any consumer of any sync-capable package.
+8fold's default toolchain includes a [graphify](https://github.com/Graphify-Labs/graphify) knowledge graph, and the package ships the matching operational instructions as part of `sync-instructions`: `8fold-graphify.instructions.md` carries graph-first navigation and a two-track refresh — AST-only refreshes ride every commit at no API cost, while token-spending semantic extraction is human-gated and on-demand, never agent-initiated. Every rule is written defensively — it self-neutralizes when `graphify-out/graph.json` is absent — so a zero-config sync is inert for consumers without a knowledge graph, and consumers who never intend to adopt one can exclude the file via the content map above.
 
 ## 8fold Conventions
 

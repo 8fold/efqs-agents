@@ -15,5 +15,4 @@ These rules apply only when the repository maintains a knowledge graph at `graph
 ## Graph Maintenance
 
 1. **Post-Edit Update:** After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-2. **Two-Track Refresh:** AST-only refreshes ride with code changes (no API cost). Token-spending semantic refreshes run as explicit, batched updates — not on every documentation edit.
-3. **Derived-Content Exemption:** Files carrying a first-line sync header (`Synced from <package> vX (sha256:…)`) under `.github/instructions/` auto-load into agent context, so semantic extraction adds no retrieval value; skip them during doc-node refreshes. Synced docs (for example `docs/8fold/`) do not auto-load — the graph is their discovery path, and extraction is a legitimate one-time cost per content change.
+2. **Semantic Refreshes Are Human-Gated:** Token-spending semantic extraction runs only when the human directs it — never on the agent's own initiative, including on documentation edits. An agent may recommend a semantic refresh when it notices drift indicators (seams or discrepancies between the graph and the source of truth); the human decides. When a semantic refresh runs, it covers the local corpus without file-category exemptions: synced and derived files extract like any other local content, once per content change.
