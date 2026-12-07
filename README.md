@@ -48,7 +48,17 @@ By default every canonical file syncs. To choose, add an `extra.efqs-agents` sec
 }
 ```
 
-A file syncs when it is not excluded and — when `include` is present — included. Exclusion is policy: excluded files are skipped even under `--force`, and an already-synced excluded file is left in place rather than swept as stale. The binary warns on config keys it does not recognize, on listed names no upstream file provides, and — with an `include` list — on new upstream files covered by neither list, so a static include list cannot silently miss new content.
+A file syncs when it is not excluded and — when `include` is present — included:
+
+| Config state (per surface) | Synced | Warnings |
+| :--- | :--- | :--- |
+| No `docs`/`instructions` key | Everything | None |
+| `exclude` only | Everything but the excluded | None |
+| `include` only | Listed only | Unlisted upstream files |
+| `include` + `exclude` | Listed, minus excluded (exclude wins) | Unlisted upstream files |
+| `include: []` | Nothing | Every upstream file unlisted |
+
+Exclusion is policy: excluded files are skipped even under `--force`, and an already-synced excluded file is left in place rather than swept as stale. The binary warns on config keys it does not recognize, on listed names no upstream file provides, and — with an `include` list — on new upstream files covered by neither list, so a static include list cannot silently miss new content. Warnings never fail `--check`; only real drift does.
 
 ## 8fold Conventions
 
