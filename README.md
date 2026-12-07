@@ -62,9 +62,9 @@ Exclusion is policy: excluded files are skipped even under `--force`, and an alr
 
 ### Tooling posture
 
-Synced content is tooling-agnostic: nothing under `docs/` or `conventions/` references any consumer-side tool, so adopting this package never obligates a consumer to adopt 8fold's toolchain. Tooling policy lives in each consumer's own governance files, which are never synced.
+Synced content is layered. Core docs and conventions are tooling-agnostic: nothing in them references any consumer-side tool. Tooling-specific operational content ships as clearly named, separately excludable layers, written defensively so they self-neutralize when the tool is absent. 8fold repositories are the default consumers and take the full set; consumers not adopting a tool exclude its layer with one line in the content map above, so adopting this package never obligates anyone to adopt 8fold's toolchain.
 
-For consumers who do maintain a [graphify](https://github.com/Graphify-Labs/graphify) knowledge graph, the 8fold default is a two-track refresh: an AST-only refresh rides every commit (no API cost), while semantic extraction runs in explicit, batched graph refreshes. Because synced files are verbatim copies already indexed at their canonical home here, the 8fold default also exempts them from semantic extraction. Consumers adopting the same posture can add this clause to their agent instructions:
+The first tooling layer is [graphify](https://github.com/Graphify-Labs/graphify) knowledge-graph instructions ([8fold/efqs-mono#222](https://github.com/8fold/efqs-mono/issues/222)): graph-first navigation plus the 8fold-default two-track refresh — an AST-only refresh rides every commit (no API cost), while semantic extraction runs in explicit, batched refreshes. The layer also exempts synced files from semantic extraction: their first-line sync header marks them as verbatim copies already indexed at their canonical home here. Until that layer ships, consumers can adopt the exemption directly in their own agent instructions:
 
 > Files whose first line carries a sync header (`Synced from <package> vX (sha256:…)`) are derived copies indexed upstream; skip semantic extraction for them during doc-node refreshes.
 
