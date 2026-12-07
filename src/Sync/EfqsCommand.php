@@ -67,7 +67,7 @@ final class EfqsCommand
         $mode = ($check) ? FileSync::CHECK : FileSync::WRITE;
 
         return match ($command) {
-            'sync-docs' => $this->syncSurface(
+            'sync-docs' => self::syncSurface(
                 $sync,
                 $config,
                 'docs',
@@ -78,7 +78,7 @@ final class EfqsCommand
                 $force,
                 $check,
             ),
-            'sync-instructions' => $this->syncSurface(
+            'sync-instructions' => self::syncSurface(
                 $sync,
                 $config,
                 'instructions',
@@ -89,7 +89,7 @@ final class EfqsCommand
                 $force,
                 $check,
             ),
-            default => $this->usage($command),
+            default => self::usage($command),
         };
     }
 
@@ -109,7 +109,7 @@ final class EfqsCommand
         bool $check
     ): int {
         foreach (array_merge($config->warnings(), $config->diagnostics($surfaceKey, $upstream)) as $warning) {
-            $this->line('config warning: ' . $warning);
+            self::line('config warning: ' . $warning);
         }
 
         $result = $sync->sync(
@@ -120,7 +120,7 @@ final class EfqsCommand
             $config->excludedNames($surfaceKey),
         );
 
-        return $this->report($surfaceLabel, $result, $check);
+        return self::report($surfaceLabel, $result, $check);
     }
 
     /**
@@ -135,33 +135,33 @@ final class EfqsCommand
     private function report(string $surface, array $result, bool $check): int
     {
         foreach ($result['written'] as $name) {
-            $this->line('synced: ' . $surface . '/' . $name);
+            self::line('synced: ' . $surface . '/' . $name);
         }
         foreach ($result['skipped'] as $name) {
-            $this->line('skipped (locally modified; --force to overwrite): ' . $surface . '/' . $name);
+            self::line('skipped (locally modified; --force to overwrite): ' . $surface . '/' . $name);
         }
         foreach ($result['foreign'] as $name) {
-            $this->line('foreign (no sync header; not touched): ' . $surface . '/' . $name);
+            self::line('foreign (no sync header; not touched): ' . $surface . '/' . $name);
         }
         foreach ($result['stale'] as $name) {
             $verb = 'removed stale: ';
             if ($check) {
                 $verb = 'stale: ';
             }
-            $this->line($verb . $surface . '/' . $name);
+            self::line($verb . $surface . '/' . $name);
         }
         foreach ($result['drifted'] as $name) {
-            $this->line('drifted: ' . $surface . '/' . $name);
+            self::line('drifted: ' . $surface . '/' . $name);
         }
 
         $drift = count($result['drifted']) + count($result['stale']) + count($result['skipped']);
         if ($check && $drift > 0) {
-            $this->line('sync check failed: ' . $drift . ' file(s) out of sync.');
+            self::line('sync check failed: ' . $drift . ' file(s) out of sync.');
             return 1;
         }
 
         if ($check) {
-            $this->line('sync check passed.');
+            self::line('sync check passed.');
         }
 
         return 0;
@@ -170,9 +170,9 @@ final class EfqsCommand
     private function usage(?string $command): int
     {
         if ($command !== null) {
-            $this->line('Unknown command: ' . $command);
+            self::line('Unknown command: ' . $command);
         }
-        $this->line(self::USAGE);
+        self::line(self::USAGE);
 
         return ($command === null) ? 0 : 1;
     }

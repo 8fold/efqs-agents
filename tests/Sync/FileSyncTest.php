@@ -32,11 +32,11 @@ final class FileSyncTest extends TestCase
     {
         $result = $this->sync(['guide.md' => "# Guide\n"], 'v1.0.0');
 
-        self::assertSame(['guide.md'], $result['written']);
+        parent::assertSame(['guide.md'], $result['written']);
         $contents = file_get_contents($this->directory . '/guide.md');
-        self::assertIsString($contents);
-        self::assertStringContainsString('Synced from 8fold/efqs-agents v1.0.0', $contents);
-        self::assertStringContainsString("# Guide\n", $contents);
+        parent::assertIsString($contents);
+        parent::assertStringContainsString('Synced from 8fold/efqs-agents v1.0.0', $contents);
+        parent::assertStringContainsString("# Guide\n", $contents);
     }
 
     #[Test]
@@ -45,10 +45,10 @@ final class FileSyncTest extends TestCase
         $this->sync(['guide.md' => "# Guide\n"], 'v1.0.0');
         $result = $this->sync(['guide.md' => "# Guide\n"], 'v2.0.0');
 
-        self::assertSame(['guide.md'], $result['written']);
+        parent::assertSame(['guide.md'], $result['written']);
         $contents = file_get_contents($this->directory . '/guide.md');
-        self::assertIsString($contents);
-        self::assertStringContainsString('v2.0.0', $contents);
+        parent::assertIsString($contents);
+        parent::assertStringContainsString('v2.0.0', $contents);
     }
 
     #[Test]
@@ -56,17 +56,17 @@ final class FileSyncTest extends TestCase
     {
         $this->sync(['guide.md' => "# Guide\n"], 'v1.0.0');
         $contents = file_get_contents($this->directory . '/guide.md');
-        self::assertIsString($contents);
+        parent::assertIsString($contents);
         file_put_contents($this->directory . '/guide.md', $contents . "Local addition.\n");
 
         $result = $this->sync(['guide.md' => "# Guide v2\n"], 'v2.0.0');
-        self::assertSame(['guide.md'], $result['skipped']);
-        self::assertStringContainsString('Local addition.', $this->read('guide.md'));
+        parent::assertSame(['guide.md'], $result['skipped']);
+        parent::assertStringContainsString('Local addition.', $this->read('guide.md'));
 
         $forced = $this->sync(['guide.md' => "# Guide v2\n"], 'v2.0.0', force: true);
-        self::assertSame(['guide.md'], $forced['written']);
-        self::assertStringNotContainsString('Local addition.', $this->read('guide.md'));
-        self::assertStringContainsString('# Guide v2', $this->read('guide.md'));
+        parent::assertSame(['guide.md'], $forced['written']);
+        parent::assertStringNotContainsString('Local addition.', $this->read('guide.md'));
+        parent::assertStringContainsString('# Guide v2', $this->read('guide.md'));
     }
 
     #[Test]
@@ -76,9 +76,9 @@ final class FileSyncTest extends TestCase
 
         $result = $this->sync(['guide.md' => "# Canonical\n"], 'v1.0.0');
 
-        self::assertSame(['guide.md'], $result['foreign']);
-        self::assertSame([], $result['written']);
-        self::assertSame("# Consumer's own guide\n", $this->read('guide.md'));
+        parent::assertSame(['guide.md'], $result['foreign']);
+        parent::assertSame([], $result['written']);
+        parent::assertSame("# Consumer's own guide\n", $this->read('guide.md'));
     }
 
     #[Test]
@@ -87,13 +87,13 @@ final class FileSyncTest extends TestCase
         $this->sync(['guide.md' => "# Guide\n", 'old.md' => "# Old\n"], 'v1.0.0');
 
         $result = $this->sync(['guide.md' => "# Guide\n"], 'v1.0.0');
-        self::assertSame(['old.md'], $result['stale']);
-        self::assertFileDoesNotExist($this->directory . '/old.md');
+        parent::assertSame(['old.md'], $result['stale']);
+        parent::assertFileDoesNotExist($this->directory . '/old.md');
 
         $this->sync(['guide.md' => "# Guide\n", 'old.md' => "# Old\n"], 'v1.0.0');
         $check = $this->sync(['guide.md' => "# Guide\n"], 'v1.0.0', mode: FileSync::CHECK);
-        self::assertSame(['old.md'], $check['stale']);
-        self::assertFileExists($this->directory . '/old.md');
+        parent::assertSame(['old.md'], $check['stale']);
+        parent::assertFileExists($this->directory . '/old.md');
     }
 
     #[Test]
@@ -109,8 +109,8 @@ final class FileSyncTest extends TestCase
             ['deferred.md'],
         );
 
-        self::assertSame([], $result['stale']);
-        self::assertFileExists($this->directory . '/deferred.md');
+        parent::assertSame([], $result['stale']);
+        parent::assertFileExists($this->directory . '/deferred.md');
     }
 
     #[Test]
@@ -118,9 +118,9 @@ final class FileSyncTest extends TestCase
     {
         $result = $this->sync(['guide.md' => "# Guide\n"], 'v1.0.0', mode: FileSync::CHECK);
 
-        self::assertSame([], $result['written']);
-        self::assertSame(['guide.md (missing)'], $result['drifted']);
-        self::assertFileDoesNotExist($this->directory . '/guide.md');
+        parent::assertSame([], $result['written']);
+        parent::assertSame(['guide.md (missing)'], $result['drifted']);
+        parent::assertFileDoesNotExist($this->directory . '/guide.md');
     }
 
     #[Test]
@@ -129,10 +129,10 @@ final class FileSyncTest extends TestCase
         $wrapped = Header::wrap("# Title\n\nBody.\n", 'v1.2.3');
         $parsed = Header::parse($wrapped);
 
-        self::assertNotNull($parsed);
-        self::assertSame(hash('sha256', "# Title\n\nBody.\n"), $parsed['hash']);
-        self::assertSame("# Title\n\nBody.\n", $parsed['payload']);
-        self::assertNull(Header::parse("# No header here\n"));
+        parent::assertNotNull($parsed);
+        parent::assertSame(hash('sha256', "# Title\n\nBody.\n"), $parsed['hash']);
+        parent::assertSame("# Title\n\nBody.\n", $parsed['payload']);
+        parent::assertNull(Header::parse("# No header here\n"));
     }
 
     /**

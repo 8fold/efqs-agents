@@ -62,7 +62,7 @@ final class SourcesTest extends TestCase
 
         $map = Sources::instructions($this->target());
 
-        self::assertSame(
+        parent::assertSame(
             [
                 '8fold-Standalone.instructions.md' => "# Standalone\n",
                 '8fold-graphify.instructions.md' => "# Graph\n",

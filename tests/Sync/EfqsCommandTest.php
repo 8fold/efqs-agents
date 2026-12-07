@@ -38,9 +38,9 @@ final class EfqsCommandTest extends TestCase
     {
         $exit = $this->runCommand(['efqs', 'nope']);
 
-        self::assertSame(1, $exit);
-        self::assertSame('Unknown command: nope', $this->lines[0]);
-        self::assertStringContainsString('Usage:', implode("\n", $this->lines));
+        parent::assertSame(1, $exit);
+        parent::assertSame('Unknown command: nope', $this->lines[0]);
+        parent::assertStringContainsString('Usage:', implode("\n", $this->lines));
     }
 
     #[Test]
@@ -48,8 +48,8 @@ final class EfqsCommandTest extends TestCase
     {
         $exit = $this->runCommand(['efqs']);
 
-        self::assertSame(0, $exit);
-        self::assertStringContainsString('Usage:', implode("\n", $this->lines));
+        parent::assertSame(0, $exit);
+        parent::assertStringContainsString('Usage:', implode("\n", $this->lines));
     }
 
     #[Test]
@@ -57,12 +57,12 @@ final class EfqsCommandTest extends TestCase
     {
         $exit = $this->runCommand(['efqs', 'sync-docs', $this->consumer()]);
 
-        self::assertSame(0, $exit);
-        self::assertContains('synced: docs/8fold/guide.md', $this->lines);
+        parent::assertSame(0, $exit);
+        parent::assertContains('synced: docs/8fold/guide.md', $this->lines);
 
         $contents = file_get_contents($this->consumer() . '/docs/8fold/guide.md');
-        self::assertIsString($contents);
-        self::assertStringContainsString('Synced from 8fold/efqs-agents v9.9.9', $contents);
+        parent::assertIsString($contents);
+        parent::assertStringContainsString('Synced from 8fold/efqs-agents v9.9.9', $contents);
     }
 
     #[Test]
@@ -70,10 +70,10 @@ final class EfqsCommandTest extends TestCase
     {
         $exit = $this->runCommand(['efqs', 'sync-docs', '--check', $this->consumer()]);
 
-        self::assertSame(1, $exit);
-        self::assertContains('drifted: docs/8fold/guide.md (missing)', $this->lines);
-        self::assertContains('sync check failed: 1 file(s) out of sync.', $this->lines);
-        self::assertFileDoesNotExist($this->consumer() . '/docs/8fold/guide.md');
+        parent::assertSame(1, $exit);
+        parent::assertContains('drifted: docs/8fold/guide.md (missing)', $this->lines);
+        parent::assertContains('sync check failed: 1 file(s) out of sync.', $this->lines);
+        parent::assertFileDoesNotExist($this->consumer() . '/docs/8fold/guide.md');
     }
 
     #[Test]
@@ -82,9 +82,9 @@ final class EfqsCommandTest extends TestCase
         $this->runCommand(['efqs', 'sync-instructions', $this->consumer()]);
         $exit = $this->runCommand(['efqs', 'sync-instructions', '--check', $this->consumer()]);
 
-        self::assertSame(0, $exit);
-        self::assertContains('sync check passed.', $this->lines);
-        self::assertFileExists($this->consumer() . '/.github/instructions/8fold-ops.instructions.md');
+        parent::assertSame(0, $exit);
+        parent::assertContains('sync check passed.', $this->lines);
+        parent::assertFileExists($this->consumer() . '/.github/instructions/8fold-ops.instructions.md');
     }
 
     #[Test]
@@ -95,12 +95,12 @@ final class EfqsCommandTest extends TestCase
         $this->writeConsumerFile('composer.json', $composer);
 
         $written = $this->runCommand(['efqs', 'sync-docs', $this->consumer()]);
-        self::assertSame(0, $written);
-        self::assertContains('config warning: unknown key "docz" in extra.efqs-agents', $this->lines);
+        parent::assertSame(0, $written);
+        parent::assertContains('config warning: unknown key "docz" in extra.efqs-agents', $this->lines);
 
         $checked = $this->runCommand(['efqs', 'sync-docs', '--check', $this->consumer()]);
-        self::assertSame(0, $checked);
-        self::assertContains('config warning: unknown key "docz" in extra.efqs-agents', $this->lines);
+        parent::assertSame(0, $checked);
+        parent::assertContains('config warning: unknown key "docz" in extra.efqs-agents', $this->lines);
     }
 
     /**

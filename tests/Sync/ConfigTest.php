@@ -37,10 +37,10 @@ final class ConfigTest extends TestCase
     {
         $config = Config::load($this->target());
 
-        self::assertSame(self::UPSTREAM, $config->filter('docs', self::UPSTREAM));
-        self::assertSame([], $config->excludedNames('docs'));
-        self::assertSame([], $config->warnings());
-        self::assertSame([], $config->diagnostics('docs', self::UPSTREAM));
+        parent::assertSame(self::UPSTREAM, $config->filter('docs', self::UPSTREAM));
+        parent::assertSame([], $config->excludedNames('docs'));
+        parent::assertSame([], $config->warnings());
+        parent::assertSame([], $config->diagnostics('docs', self::UPSTREAM));
     }
 
     #[Test]
@@ -49,8 +49,8 @@ final class ConfigTest extends TestCase
         $this->writeComposer('{"extra": {"efqs-agents": {"instructions": {"exclude": ["beta.md"]}}}}');
 
         $config = Config::load($this->target());
-        self::assertSame(self::UPSTREAM, $config->filter('docs', self::UPSTREAM));
-        self::assertSame(['beta.md'], $config->excludedNames('instructions'));
+        parent::assertSame(self::UPSTREAM, $config->filter('docs', self::UPSTREAM));
+        parent::assertSame(['beta.md'], $config->excludedNames('instructions'));
     }
 
     #[Test]
@@ -59,11 +59,11 @@ final class ConfigTest extends TestCase
         $this->writeComposer('{"extra": {"efqs-agents": {"docs": {"include": ["alpha.md", "beta.md"]}}}}');
 
         $config = Config::load($this->target());
-        self::assertSame(
+        parent::assertSame(
             ['alpha.md' => "# Alpha\n", 'beta.md' => "# Beta\n"],
             $config->filter('docs', self::UPSTREAM),
         );
-        self::assertSame(
+        parent::assertSame(
             ['unlisted upstream file "gamma.md" (add it to include or exclude in extra.efqs-agents.docs)'],
             $config->diagnostics('docs', self::UPSTREAM),
         );
@@ -77,9 +77,9 @@ final class ConfigTest extends TestCase
         $this->writeComposer($composer);
 
         $config = Config::load($this->target());
-        self::assertSame(['alpha.md' => "# Alpha\n"], $config->filter('docs', self::UPSTREAM));
-        self::assertSame(['beta.md'], $config->excludedNames('docs'));
-        self::assertSame(
+        parent::assertSame(['alpha.md' => "# Alpha\n"], $config->filter('docs', self::UPSTREAM));
+        parent::assertSame(['beta.md'], $config->excludedNames('docs'));
+        parent::assertSame(
             ['unlisted upstream file "gamma.md" (add it to include or exclude in extra.efqs-agents.docs)'],
             $config->diagnostics('docs', self::UPSTREAM),
         );
@@ -91,11 +91,11 @@ final class ConfigTest extends TestCase
         $this->writeComposer('{"extra": {"efqs-agents": {"docs": {"exclude": ["gamma.md"]}}}}');
 
         $config = Config::load($this->target());
-        self::assertSame(
+        parent::assertSame(
             ['alpha.md' => "# Alpha\n", 'beta.md' => "# Beta\n"],
             $config->filter('docs', self::UPSTREAM),
         );
-        self::assertSame([], $config->diagnostics('docs', self::UPSTREAM));
+        parent::assertSame([], $config->diagnostics('docs', self::UPSTREAM));
     }
 
     #[Test]
@@ -106,8 +106,8 @@ final class ConfigTest extends TestCase
         $this->writeComposer($composer);
 
         $diagnostics = Config::load($this->target())->diagnostics('docs', self::UPSTREAM);
-        self::assertContains('extra.efqs-agents.docs lists unknown file "nope.md"', $diagnostics);
-        self::assertContains('extra.efqs-agents.docs lists unknown file "missing.md"', $diagnostics);
+        parent::assertContains('extra.efqs-agents.docs lists unknown file "nope.md"', $diagnostics);
+        parent::assertContains('extra.efqs-agents.docs lists unknown file "missing.md"', $diagnostics);
     }
 
     #[Test]
@@ -118,11 +118,11 @@ final class ConfigTest extends TestCase
         $this->writeComposer($composer);
 
         $config = Config::load($this->target());
-        self::assertSame(
+        parent::assertSame(
             ['unknown option "inclde" in extra.efqs-agents.docs', 'unknown key "docz" in extra.efqs-agents'],
             $config->warnings(),
         );
-        self::assertSame(['gamma.md'], $config->excludedNames('docs'));
+        parent::assertSame(['gamma.md'], $config->excludedNames('docs'));
     }
 
     #[Test]
@@ -131,8 +131,8 @@ final class ConfigTest extends TestCase
         $this->writeComposer('{not json');
 
         $config = Config::load($this->target());
-        self::assertSame(['composer.json is not valid JSON; syncing everything'], $config->warnings());
-        self::assertSame(self::UPSTREAM, $config->filter('docs', self::UPSTREAM));
+        parent::assertSame(['composer.json is not valid JSON; syncing everything'], $config->warnings());
+        parent::assertSame(self::UPSTREAM, $config->filter('docs', self::UPSTREAM));
     }
 
     private function writeComposer(string $contents): void
