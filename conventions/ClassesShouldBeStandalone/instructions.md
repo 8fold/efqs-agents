@@ -15,6 +15,9 @@ applyTo: "**/*.php"
 - Interfaces, traits, enums, anonymous classes, and classes carrying PHP's
   built-in `#[\Attribute]` marker are outside this convention.
 - This SHOULD convention has documented opt-outs through analyzer suppression.
+- When the analyzer configuration already requires a rationale attribute on
+  extending classes, this advisory stays silent on them: the advisory never
+  repeats a demand a stronger convention makes.
 
 ## Rationale
 
