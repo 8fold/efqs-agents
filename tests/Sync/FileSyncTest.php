@@ -9,7 +9,9 @@ use Eightfold\EfqsAgents\Sync\Header;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+use Eightfold\EfqsContracts\SubclassRationale;
 
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class FileSyncTest extends TestCase
 {
     private string $directory = '';
