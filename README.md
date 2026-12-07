@@ -60,6 +60,16 @@ A file syncs when it is not excluded and — when `include` is present — inclu
 
 Exclusion is policy: excluded files are skipped even under `--force`, and an already-synced excluded file is left in place rather than swept as stale. The binary warns on config keys it does not recognize, on listed names no upstream file provides, and — with an `include` list — on new upstream files covered by neither list, so a static include list cannot silently miss new content. Warnings never fail `--check`; only real drift does.
 
+### Tooling posture
+
+Synced content is tooling-agnostic: nothing under `docs/` or `conventions/` references any consumer-side tool, so adopting this package never obligates a consumer to adopt 8fold's toolchain. Tooling policy lives in each consumer's own governance files, which are never synced.
+
+For consumers who do maintain a [graphify](https://github.com/Graphify-Labs/graphify) knowledge graph, the 8fold default is a two-track refresh: an AST-only refresh rides every commit (no API cost), while semantic extraction runs in explicit, batched graph refreshes. Because synced files are verbatim copies already indexed at their canonical home here, the 8fold default also exempts them from semantic extraction. Consumers adopting the same posture can add this clause to their agent instructions:
+
+> Files whose first line carries a sync header (`Synced from <package> vX (sha256:…)`) are derived copies indexed upstream; skip semantic extraction for them during doc-node refreshes.
+
+The exemption keys on the header pattern, not on package or organization names, so it serves any consumer of any sync-capable package. A native exclusion surface in graphify itself is tracked for upstream proposal in [8fold/efqs-mono#220](https://github.com/8fold/efqs-mono/issues/220); until it lands, the instruction clause is the enforcement point.
+
 ## 8fold Conventions
 
 <!-- @conventions:eightfold -->
