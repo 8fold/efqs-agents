@@ -25,8 +25,10 @@ final class Sources
     /**
      * The instructions surface: each convention's instructions.md becomes
      * 8fold-<Convention>.instructions.md in the consumer's instruction
-     * directory (flat with a prefix; nested instruction directories are not
-     * guaranteed to load).
+     * directory, and each package-level operational instruction
+     * (instructions/<name>.md) becomes 8fold-<name>.instructions.md (flat
+     * with a prefix; nested instruction directories are not guaranteed to
+     * load). A collision between the two source sets is a build error.
      *
      * @return array<string, string>
      */
@@ -41,6 +43,20 @@ final class Sources
         foreach ($files as $path) {
             $convention = basename(dirname($path));
             $canonical['8fold-' . $convention . '.instructions.md'] = self::read($path);
+        }
+
+        $operational = glob($packageRoot . '/instructions/*.md');
+        if ($operational === false) {
+            throw new RuntimeException('Unable to read instructions under: ' . $packageRoot);
+        }
+
+        $taken = array_change_key_case($canonical, CASE_LOWER);
+        foreach ($operational as $path) {
+            $name = '8fold-' . basename($path);
+            if (array_key_exists(strtolower($name), $taken)) {
+                throw new RuntimeException('Instruction name collision: ' . $name);
+            }
+            $canonical[$name] = self::read($path);
         }
 
         return $canonical;

@@ -19,9 +19,9 @@ final class EfqsCommand
           efqs sync-instructions [--check] [--force] [target-root]
 
         sync-docs         Sync package docs into <target-root>/docs/8fold/.
-        sync-instructions Sync convention instructions into
+        sync-instructions Sync convention and operational instructions into
                           <target-root>/.github/instructions/ as
-                          8fold-<Convention>.instructions.md.
+                          8fold-<Name>.instructions.md.
 
         --check   Report drift and exit 1 without writing (for CI).
         --force   Overwrite locally modified synced files.
