@@ -97,6 +97,23 @@ final class FileSyncTest extends TestCase
     }
 
     #[Test]
+    public function excluded_files_are_never_swept_as_stale(): void
+    {
+        $this->sync(['guide.md' => "# Guide\n", 'deferred.md' => "# Deferred\n"], 'v1.0.0');
+
+        $result = (new FileSync('v1.0.0'))->sync(
+            ['guide.md' => "# Guide\n"],
+            $this->target(),
+            FileSync::WRITE,
+            false,
+            ['deferred.md'],
+        );
+
+        self::assertSame([], $result['stale']);
+        self::assertFileExists($this->directory . '/deferred.md');
+    }
+
+    #[Test]
     public function check_mode_reports_without_writing(): void
     {
         $result = $this->sync(['guide.md' => "# Guide\n"], 'v1.0.0', mode: FileSync::CHECK);

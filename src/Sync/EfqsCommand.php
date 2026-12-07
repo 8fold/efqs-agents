@@ -26,6 +26,9 @@ final class EfqsCommand
         --check   Report drift and exit 1 without writing (for CI).
         --force   Overwrite locally modified synced files.
 
+        Choose what syncs via "extra"."efqs-agents" in the consumer's
+        composer.json; see the package README.
+
         TEXT;
 
     /**
@@ -47,26 +50,64 @@ final class EfqsCommand
         }
 
         $sync = new FileSync($version ?? Version::current());
+        $config = Config::load($targetRoot);
         $mode = ($check) ? FileSync::CHECK : FileSync::WRITE;
 
         return match ($command) {
-            'sync-docs' => self::report(
+            'sync-docs' => self::syncSurface(
+                $sync,
+                $config,
+                'docs',
                 'docs/8fold',
-                $sync->sync(Sources::docs($packageRoot), $targetRoot . '/docs/8fold', $mode, $force),
+                Sources::docs($packageRoot),
+                $targetRoot . '/docs/8fold',
+                $mode,
+                $force,
                 $check,
             ),
-            'sync-instructions' => self::report(
+            'sync-instructions' => self::syncSurface(
+                $sync,
+                $config,
+                'instructions',
                 '.github/instructions',
-                $sync->sync(
-                    Sources::instructions($packageRoot),
-                    $targetRoot . '/.github/instructions',
-                    $mode,
-                    $force,
-                ),
+                Sources::instructions($packageRoot),
+                $targetRoot . '/.github/instructions',
+                $mode,
+                $force,
                 $check,
             ),
             default => self::usage($command),
         };
+    }
+
+    /**
+     * @param array<string, string> $upstream upstream filename => payload
+     * @param FileSync::WRITE|FileSync::CHECK $mode
+     */
+    private static function syncSurface(
+        FileSync $sync,
+        Config $config,
+        string $surfaceKey,
+        string $surfaceLabel,
+        array $upstream,
+        string $targetDirectory,
+        string $mode,
+        bool $force,
+        bool $check
+    ): int {
+        foreach (array_merge($config->warnings(), $config->diagnostics($surfaceKey, $upstream)) as $warning) {
+            self::line('config warning: ' . $warning);
+        }
+
+        $result = $sync->sync(
+            $config->filter($surfaceKey, $upstream),
+            $targetDirectory,
+            $mode,
+            $force,
+            $config->excludedNames($surfaceKey),
+        );
+
+        return self::report($surfaceLabel, $result, $check);
     }
 
     /**

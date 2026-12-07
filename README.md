@@ -35,6 +35,21 @@ vendor/bin/efqs sync-docs --force   # overwrite locally modified synced files
 
 Each synced file carries a first-line header recording the package version and a sha256 of its payload. A file you have not modified since its last sync accepts updates cleanly; a locally modified file is skipped with a warning unless `--force` is given. Files without the header are never touched.
 
+### Choosing what to sync
+
+By default every canonical file syncs. To choose, add an `extra.efqs-agents` section to your composer.json with per-surface `include` and `exclude` lists:
+
+```json
+"extra": {
+    "efqs-agents": {
+        "docs": { "exclude": ["git-workflow-and-change-classification.md"] },
+        "instructions": { "include": ["8fold-ClassesShouldBeStandalone.instructions.md"] }
+    }
+}
+```
+
+A file syncs when it is not excluded and — when `include` is present — included. Exclusion is policy: excluded files are skipped even under `--force`, and an already-synced excluded file is left in place rather than swept as stale. The binary warns on config keys it does not recognize, on listed names no upstream file provides, and — with an `include` list — on new upstream files covered by neither list, so a static include list cannot silently miss new content.
+
 ## 8fold Conventions
 
 <!-- @conventions:eightfold -->

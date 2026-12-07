@@ -18,7 +18,8 @@ use RuntimeException;
  * - present without a header: consumer-owned — never touched; reported as
  *   foreign when its name collides with a canonical file.
  * - local files carrying a sync header with no canonical counterpart are
- *   stale: removed on sync, reported in check mode.
+ *   stale: removed on sync, reported in check mode — unless the consumer's
+ *   config excludes them, in which case they are not managed by sync at all.
  */
 final class FileSync
 {
@@ -34,6 +35,8 @@ final class FileSync
     /**
      * @param array<string, string> $canonical target filename => payload
      * @param self::WRITE|self::CHECK $mode
+     * @param list<string> $excluded filenames the consumer's config excludes;
+     *     never written and never swept as stale
      * @return array{
      *     written: list<string>,
      *     skipped: list<string>,
@@ -42,8 +45,13 @@ final class FileSync
      *     drifted: list<string>
      * }
      */
-    public function sync(array $canonical, string $targetDirectory, string $mode, bool $force): array
-    {
+    public function sync(
+        array $canonical,
+        string $targetDirectory,
+        string $mode,
+        bool $force,
+        array $excluded = []
+    ): array {
         $result = [
             'written' => [],
             'skipped' => [],
@@ -59,7 +67,9 @@ final class FileSync
         }
 
         foreach ($this->localSyncedFiles($targetDirectory) as $name) {
-            if (array_key_exists($name, $canonical) === false) {
+            $managed = (array_key_exists($name, $canonical) === false)
+                && (in_array($name, $excluded, true) === false);
+            if ($managed) {
                 $result['stale'][] = $name;
                 if ($mode === self::WRITE) {
                     unlink($targetDirectory . '/' . $name);
