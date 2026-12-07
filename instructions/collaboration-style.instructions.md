@@ -14,4 +14,3 @@ The interaction model for human–agent work in 8fold repositories.
 5. **Verification Earns Trust:** Completion claims require verified evidence; analysis alone is not delivery.
 6. **Instructions Are the Durable Memory:** Durable corrections become proposed rule edits, each placed at its canonical home — code before comments before tests before fixtures before prose — never persisted by silence.
 
-Provenance: the working model was stated verbatim by the session that produced it (session `122325ca-bce6-4353-83ce-83f97b778344`); this file is its normative form and canonical home.
