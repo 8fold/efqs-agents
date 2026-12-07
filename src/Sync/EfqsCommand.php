@@ -31,10 +31,23 @@ final class EfqsCommand
 
         TEXT;
 
+    /** @var callable(string): void */
+    private $write;
+
+    /**
+     * @param null|callable(string): void $write output sink; defaults to STDOUT
+     */
+    public function __construct(?callable $write = null)
+    {
+        $this->write = $write ?? function (string $message): void {
+            fwrite(STDOUT, $message . "\n");
+        };
+    }
+
     /**
      * @param list<string> $argv the raw argv including the script name
      */
-    public static function run(array $argv, string $packageRoot, ?string $version = null): int
+    public function run(array $argv, string $packageRoot, ?string $version = null): int
     {
         $arguments = array_slice($argv, 1);
         $check = in_array('--check', $arguments, true);
@@ -54,7 +67,7 @@ final class EfqsCommand
         $mode = ($check) ? FileSync::CHECK : FileSync::WRITE;
 
         return match ($command) {
-            'sync-docs' => self::syncSurface(
+            'sync-docs' => $this->syncSurface(
                 $sync,
                 $config,
                 'docs',
@@ -65,7 +78,7 @@ final class EfqsCommand
                 $force,
                 $check,
             ),
-            'sync-instructions' => self::syncSurface(
+            'sync-instructions' => $this->syncSurface(
                 $sync,
                 $config,
                 'instructions',
@@ -76,7 +89,7 @@ final class EfqsCommand
                 $force,
                 $check,
             ),
-            default => self::usage($command),
+            default => $this->usage($command),
         };
     }
 
@@ -84,7 +97,7 @@ final class EfqsCommand
      * @param array<string, string> $upstream upstream filename => payload
      * @param FileSync::WRITE|FileSync::CHECK $mode
      */
-    private static function syncSurface(
+    private function syncSurface(
         FileSync $sync,
         Config $config,
         string $surfaceKey,
@@ -96,7 +109,7 @@ final class EfqsCommand
         bool $check
     ): int {
         foreach (array_merge($config->warnings(), $config->diagnostics($surfaceKey, $upstream)) as $warning) {
-            self::line('config warning: ' . $warning);
+            $this->line('config warning: ' . $warning);
         }
 
         $result = $sync->sync(
@@ -107,7 +120,7 @@ final class EfqsCommand
             $config->excludedNames($surfaceKey),
         );
 
-        return self::report($surfaceLabel, $result, $check);
+        return $this->report($surfaceLabel, $result, $check);
     }
 
     /**
@@ -119,53 +132,53 @@ final class EfqsCommand
      *     drifted: list<string>
      * } $result
      */
-    private static function report(string $surface, array $result, bool $check): int
+    private function report(string $surface, array $result, bool $check): int
     {
         foreach ($result['written'] as $name) {
-            self::line('synced: ' . $surface . '/' . $name);
+            $this->line('synced: ' . $surface . '/' . $name);
         }
         foreach ($result['skipped'] as $name) {
-            self::line('skipped (locally modified; --force to overwrite): ' . $surface . '/' . $name);
+            $this->line('skipped (locally modified; --force to overwrite): ' . $surface . '/' . $name);
         }
         foreach ($result['foreign'] as $name) {
-            self::line('foreign (no sync header; not touched): ' . $surface . '/' . $name);
+            $this->line('foreign (no sync header; not touched): ' . $surface . '/' . $name);
         }
         foreach ($result['stale'] as $name) {
             $verb = 'removed stale: ';
             if ($check) {
                 $verb = 'stale: ';
             }
-            self::line($verb . $surface . '/' . $name);
+            $this->line($verb . $surface . '/' . $name);
         }
         foreach ($result['drifted'] as $name) {
-            self::line('drifted: ' . $surface . '/' . $name);
+            $this->line('drifted: ' . $surface . '/' . $name);
         }
 
         $drift = count($result['drifted']) + count($result['stale']) + count($result['skipped']);
         if ($check && $drift > 0) {
-            self::line('sync check failed: ' . $drift . ' file(s) out of sync.');
+            $this->line('sync check failed: ' . $drift . ' file(s) out of sync.');
             return 1;
         }
 
         if ($check) {
-            self::line('sync check passed.');
+            $this->line('sync check passed.');
         }
 
         return 0;
     }
 
-    private static function usage(?string $command): int
+    private function usage(?string $command): int
     {
         if ($command !== null) {
-            self::line('Unknown command: ' . $command);
+            $this->line('Unknown command: ' . $command);
         }
-        self::line(self::USAGE);
+        $this->line(self::USAGE);
 
         return ($command === null) ? 0 : 1;
     }
 
-    private static function line(string $message): void
+    private function line(string $message): void
     {
-        fwrite(STDOUT, $message . "\n");
+        ($this->write)($message);
     }
 }

@@ -24,4 +24,4 @@ foreach (
     }
 }
 
-exit(EfqsCommand::run($argv, dirname(__DIR__)));
+exit((new EfqsCommand())->run($argv, dirname(__DIR__)));
