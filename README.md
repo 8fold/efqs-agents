@@ -83,8 +83,9 @@ Synced content is layered. Core docs and conventions are tooling-agnostic: nothi
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
+| [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | true | true |
 | [Class Name Strings Must Use Class Constants](conventions/ClassNameStringsMustUseClassConstants/instructions.md) | available | true | true |
-| [Classes Should Be Standalone](conventions/ClassesShouldBeStandalone/instructions.md) | available | true | true |
+| [Classes Must Be Final](conventions/ClassesMustBeFinal/instructions.md) | available | true | true |
 | [Files Must Import Class Names](conventions/FilesMustImportClassNames/instructions.md) | available | true | true |
 | [Files Must Not Group Imported Class Names](conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
 | [Logical Operands Must Be In Parentheses](conventions/LogicalOperandsMustBeInParentheses/instructions.md) | available | true | true |
@@ -148,11 +149,10 @@ We adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaz
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
-| [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | available | available |
-| [Classes Must Be Final](conventions/ClassesMustBeFinal/instructions.md) | available | available | available |
 | [Classes Must Be Standalone](conventions/ClassesMustBeStandalone/instructions.md) | available | available | available |
 | [Classes Must Not Be Subclass](conventions/ClassesMustNotBeSubclass/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
+| [Classes Should Be Standalone](conventions/ClassesShouldBeStandalone/instructions.md) | available | available | available |
 | [Overridden Methods Must Declare Override](conventions/OverriddenMethodsMustDeclareOverride/instructions.md) | available | unavailable | available |
 
 ## Conventions under consideration
