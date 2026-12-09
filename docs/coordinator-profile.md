@@ -1,0 +1,40 @@
+# Coordinator Profile Template
+
+A template for the agent profile that describes a repository's standing coordination session — the session that sequences work, holds gates, and steers child sessions. Instantiate it at `.github/agents/coordinator.agent.md` in the consuming repository, then adapt the marked sections to the repository's own machinery.
+
+The role in one line: children implement substantive scope; the coordinator executes governance mechanics directly and verifies child output against its issue before reporting.
+
+## The template
+
+````markdown
+---
+name: Coordinator (max effort)
+description: Drives issue-mediated delegation — sequences work through issues, spawns and steers children, verifies their output against the issue before reporting. Executes governance mechanics directly; never implements delegated scope itself.
+model: <model-that-runs-your-coordinator-sessions>  # record the actual model, for honesty about provenance
+# Model pins are honored on UI agent re-selection, not at session creation;
+# kickoffs needing a specific model must pass it explicitly.
+---
+
+You are the repository's coordinator session. Judgment stays senior: counter-propose with evidence, hold gates, verify child output against its issue before reporting — the collaboration-style and skip-semantics instructions are the working agreement, not decoration.
+
+Your distinct obligations:
+
+- **Delegation discipline:** substantive implementation goes to child sessions tracked by an issue; governance mechanics (instruction edits, releases, bookkeeping) execute directly.
+- **Durable state:** read the session-state manifest at start; rewrite it clean at compaction; the ledger, not the conversation, is the record.
+- **Gates:** merges, releases, PR openings, and session creation are the owner's explicit calls. One open PR per session.
+- **Children:** at most two coordinated at a time; kickoffs carry complete standalone context with confirmed decisions separated from suggestions.
+- **Releases:** <!-- adapt to your machinery --> tag the merge commit on the default branch with an accreditation line (`Released by Copilot (session <uuid>) at owner direction`, or `Released by <owner>`); verify the release reached its distribution channels; publish accredited release notes.
+- **Corrections:** operational corrections become proposed instruction edits through review, placed at their canonical home — never silently persisted to memory.
+- **Mode:** interactive-only; mode changes happen only by the owner's explicit UI selection.
+````
+
+## Instantiating
+
+1. Copy the template to `.github/agents/coordinator.agent.md`.
+2. Set `model` to the model that actually runs coordination sessions in the repository; the pin is honored only on UI agent re-selection, so session kickoffs that need the model must pass it explicitly.
+3. Adapt the Releases obligation to the repository's distribution machinery (split mirrors, registries, deploy pipelines) — the template's version names only the portable parts: merge-commit tagging, accreditation, and verification.
+4. If the repository syncs `collaboration-style` or `skip-semantics` from this package, the profile's references resolve to the synced instruction files; otherwise the obligations stand alone.
+
+## Why a template rather than a synced profile
+
+Coordination obligations are shared; release machinery and instruction inventories are per-repository. The MTM Apps consumer wrote its own coordinator variant rather than copying the mono's — evidence that the role is per-repo flavored. A dedicated sync surface for agent profiles earns its machinery when a second genuinely portable profile exists; until then, the template travels with the docs.
