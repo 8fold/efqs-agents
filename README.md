@@ -46,7 +46,7 @@ The two surfaces have different defaults, because their content behaves differen
         "docs": { "exclude": ["git-workflow-and-change-classification.md"] },
         "instructions": {
             "include": ["ClassesShouldBeStandalone", "graphify"],
-            "exclude": ["ClassesMustBeFinal"]
+            "exclude": ["ConcreteClassesMustBeFinal"]
         }
     }
 }
@@ -85,7 +85,7 @@ Synced content is layered. Core docs and conventions are tooling-agnostic: nothi
 | :--- | :--- | :--- | :--- |
 | [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | true | true |
 | [Class Name Strings Must Use Class Constants](conventions/ClassNameStringsMustUseClassConstants/instructions.md) | available | true | true |
-| [Classes Must Be Final](conventions/ClassesMustBeFinal/instructions.md) | available | true | true |
+| [Concrete Classes Must Be Final](conventions/ConcreteClassesMustBeFinal/instructions.md) | available | true | true |
 | [Files Must Import Class Names](conventions/FilesMustImportClassNames/instructions.md) | available | true | true |
 | [Files Must Not Group Imported Class Names](conventions/FilesMustNotGroupImportedClassNames/instructions.md) | available | true | true |
 | [Logical Operands Must Be In Parentheses](conventions/LogicalOperandsMustBeInParentheses/instructions.md) | available | true | true |
