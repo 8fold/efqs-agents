@@ -37,4 +37,4 @@ Your distinct obligations:
 
 ## Why a template rather than a synced profile
 
-Coordination obligations are shared; release machinery and instruction inventories are per-repository. The MTM Apps consumer wrote its own coordinator variant rather than copying the mono's — evidence that the role is per-repo flavored. A dedicated sync surface for agent profiles earns its machinery when a second genuinely portable profile exists; until then, the template travels with the docs.
+Coordination obligations are shared; release machinery and instruction inventories are per-repository. A synced file can only carry what every consumer has in common, and the sections that differ are exactly the ones a coordinator acts on most. A dedicated sync surface for agent profiles also earns its machinery only when a second genuinely portable profile exists; until then, the template travels with the docs.
