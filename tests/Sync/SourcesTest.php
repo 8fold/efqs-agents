@@ -42,7 +42,8 @@ final class SourcesTest extends TestCase
             }
         }
 
-        foreach (['conventions', 'instructions'] as $directory) {
+        $syncDirectories = ['conventions', 'instructions'];
+        foreach ($syncDirectories as $directory) {
             $path = $this->directory . '/' . $directory;
             if (is_dir($path)) {
                 rmdir($path);
