@@ -6,7 +6,6 @@ namespace Eightfold\EfqsAgents\Sync;
 
 use Eightfold\EfqsAgents\Sync\Header;
 
-
 use RuntimeException;
 
 /**
