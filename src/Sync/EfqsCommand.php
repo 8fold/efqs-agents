@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsAgents\Sync;
 
+use Eightfold\EfqsAgents\Sync\AnalyzerRegistrations;
+use Eightfold\EfqsAgents\Sync\Config;
+use Eightfold\EfqsAgents\Sync\FileSync;
+use Eightfold\EfqsAgents\Sync\Sources;
+use Eightfold\EfqsAgents\Sync\Version;
+
+
 /**
  * The vendor/bin/efqs entry point's command dispatcher. One binary with
  * subcommands: a single-purpose binary makes the second command a breaking
