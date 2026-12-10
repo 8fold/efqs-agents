@@ -94,6 +94,7 @@ Synced content is layered. Core docs and conventions are tooling-agnostic: nothi
 | [Loops Should Not Be Declared Inside Closures](conventions/LoopsShouldNotBeDeclaredInsideClosures/instructions.md) | available | true | true |
 | [Loops Should Not Be Nested](conventions/LoopsShouldNotBeNested/instructions.md) | available | true | true |
 | [Magic Methods Must Not Be Called Directly](conventions/MagicMethodsMustNotBeCalledDirectly/instructions.md) | available | true | true |
+| [Namespace Operator Must Not Be Used](conventions/NamespaceOperatorMustNotBeUsed/instructions.md) | available | true | true |
 | [Subclasses Must Declare Rationale](conventions/SubclassesMustDeclareRationale/instructions.md) | available | true | true |
 | [Ternary Conditions Must Be In Parentheses](conventions/TernaryConditionsMustBeInParentheses/instructions.md) | available | true | true |
 | [Ternary Operators Must Not Be In Conditionals](conventions/TernaryOperatorsMustNotBeInConditionals/instructions.md) | available | true | true |
