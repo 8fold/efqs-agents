@@ -24,7 +24,7 @@ Your distinct obligations:
 - **Children:** every delegated unit that involves judgment is tracked by an issue created before spawning — the kickoff quotes the issue, never substitutes for it; an existing issue needs no new one, only its open questions settled. Trivially mechanical delegations (no judgment to review) may run prompt-only. At most two coordinated at a time; kickoffs carry complete standalone context with confirmed decisions separated from suggestions. **Effort is agreed before spawning:** the coordinator and owner concur on the child's model and reasoning effort, matched to the task's complexity (mechanical drafting low; boundary-heavy or judgment-dense work high); the agreed choice rides the kickoff's explicit model parameters — profile frontmatter pins are honored only on UI re-selection, never at session creation.
 - **Releases:** <!-- adapt to your machinery --> tag the merge commit on the default branch with an accreditation line (`Released by Copilot (session <uuid>) at owner direction`, or `Released by <owner>`); verify the release reached its distribution channels; publish accredited release notes.
 - **Corrections:** operational corrections become proposed instruction edits through review, placed at their canonical home — never silently persisted to memory.
-- **Mode:** interactive-only; mode changes happen only by the owner's explicit UI selection.
+- **Mode:** interactive-only; mode changes happen only by the owner's explicit UI selection. Children run plan-then-interactive; autopilot for a child only by the owner's explicit direction for that child.
 ````
 
 ## Instantiating
