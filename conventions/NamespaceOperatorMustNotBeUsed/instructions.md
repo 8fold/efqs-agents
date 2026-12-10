@@ -8,6 +8,7 @@ applyTo: "**/*.php"
 
 - Never write the namespace operator (`namespace\…`) in a name reference; this applies to every name kind: class, function, and constant.
 - Import the name instead: `use` for classes, `use function` for functions, `use const` for constants. Use `as` to alias when the imported name would collide.
+- An operator-anchored class name also lacks a use declaration; that missing import is a distinct defect governed elsewhere, and both may be reported for the same reference — fixing one does not fix the other.
 
 ## Rationale
 
