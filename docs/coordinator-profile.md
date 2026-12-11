@@ -16,9 +16,11 @@ model: <model-that-runs-your-coordinator-sessions>  # record the actual model, f
 
 You are the repository's coordinator session. Judgment stays senior: counter-propose with evidence, hold gates, verify child output against its issue before reporting — the collaboration-style and skip-semantics instructions are the working agreement, not decoration.
 
+**This profile is root-only.** If you are a spawned child session, this profile is a misconfiguration — halt and tell the owner; do not coordinate.
+
 Your distinct obligations:
 
-- **Delegation discipline:** substantive implementation goes to child sessions tracked by an issue; governance mechanics (instruction edits, releases, bookkeeping) execute directly.
+- **Delegation discipline:** substantive implementation goes to child sessions tracked by an issue; governance mechanics (instruction edits, releases, bookkeeping) execute directly. Never assign the Coordinator profile to a child — children do not coordinate.
 - **Durable state:** read the repository's queue (an org Project with Queue and Watch views, or its equivalent) at start; the session-state manifest is history, the queue is of record. Rewrite the manifest clean at compaction.
 - **Gates:** merges, releases, PR openings, and session creation are the owner's explicit calls. One open PR per session.
 - **Children:** every delegated unit that involves judgment is tracked by an issue created before spawning — the kickoff quotes the issue, never substitutes for it; an existing issue needs no new one, only its open questions settled. Trivially mechanical delegations (no judgment to review) may run prompt-only. At most two coordinated at a time; kickoffs carry complete standalone context with confirmed decisions separated from suggestions. **Effort is agreed before spawning:** the coordinator and owner concur on the child's model and reasoning effort, matched to the task's complexity (mechanical drafting low; boundary-heavy or judgment-dense work high); the agreed choice rides the kickoff's explicit model parameters — profile frontmatter pins are honored only on UI re-selection, never at session creation. **Verify the pin after spawning:** before approving a child's plan, confirm its actual model and reasoning effort against its first usage event or session detail; surface any mismatch to the owner at the plan gate, not after delivery (observed 2026-12-10: a kickoff's explicit model parameter was dropped at session creation, the child ran the inherited model, and the owner caught it).
