@@ -22,16 +22,44 @@ Each nested loop multiplies the control-flow state a reader must track. The data
 ### PHP
 
 ```php
-// Noncompliant
+// Noncompliant A
 foreach ($modes as $mode) {
     foreach ($cases as $case => $value) {
         yield "$mode: $case" => [$mode, $value];
     }
 }
 
-// Compliant
+// Noncompliant B
+$groups = []; // key: last-appearance index in $eraOrder, or -1 for unspecified
+foreach ($specsByElement as $element => $specs) {
+    if ($specs === []) {
+        $groups[-1][] = $element;
+        continue;
+    }
+    $last = -1;
+    foreach ($specs as $spec) {
+        $index = array_search($spec, $eraOrder, true);
+        if ($index !== false && $index > $last) {
+            $last = $index;
+        }
+    }
+    $groups[$last][] = $element;
+}
+
+// Compliant A
 foreach ($modes as $mode) {
     yield from self::casesFor($mode, $cases);
+}
+
+// Compliant B
+$eraIndex = array_flip($eraOrder);
+
+$groups = []; // key: last-appearance index in $eraOrder, or -1 for unspecified
+foreach ($specsByElement as $element => $specs) {
+    $flipped = array_flip($specs);
+    $matched = array_intersect_key($eraIndex, $flipped);
+    $last = $matched === [] ? -1 : max($matched);
+    $groups[$last][] = $element;
 }
 ```
 
