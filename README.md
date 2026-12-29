@@ -79,7 +79,7 @@ Synced content is layered. Core docs and conventions are tooling-agnostic: nothi
 ## 8fold Conventions
 
 <!-- @conventions:eightfold -->
-<!-- This table is generated from analysis.php; do not edit. -->
+<!-- This table is generated from config.php; do not edit. -->
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
@@ -104,7 +104,7 @@ Synced content is layered. Core docs and conventions are tooling-agnostic: nothi
 ### PHPStan
 
 <!-- @conventions:phpstan-strict -->
-<!-- This table is generated from analysis.php; do not edit. -->
+<!-- This table is generated from config.php; do not edit. -->
 
 | Toggle | State |
 | :--- | :--- |
@@ -129,7 +129,7 @@ Synced content is layered. Core docs and conventions are tooling-agnostic: nothi
 | `uselessCast` | adopted |
 
 <!-- @conventions:phpstan-core -->
-<!-- This table is generated from analysis.php; do not edit. -->
+<!-- This table is generated from config.php; do not edit. -->
 
 | Parameter | State |
 | :--- | :--- |
@@ -146,7 +146,7 @@ We adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaz
 ## Other available conventions
 
 <!-- @conventions:available -->
-<!-- This table is generated from analysis.php; do not edit. -->
+<!-- This table is generated from config.php; do not edit. -->
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
@@ -161,7 +161,7 @@ We adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaz
 ## Conventions under consideration
 
 <!-- @conventions:consideration -->
-<!-- This table is generated from analysis.php; do not edit. -->
+<!-- This table is generated from config.php; do not edit. -->
 
 _None yet._
 
