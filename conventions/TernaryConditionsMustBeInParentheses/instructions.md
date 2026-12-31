@@ -2,7 +2,7 @@
 applyTo: "**/*.php"
 ---
 
-# TernaryConditionsMustBeInParentheses
+# Ternary conditions MUST be in parentheses
 
 ## Directive
 
