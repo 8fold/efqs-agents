@@ -2,7 +2,7 @@
 applyTo: "**/*.php"
 ---
 
-# Classes MUST NOT be subclass 
+# Classes MUST NOT extend other classes
 
 Alternative: Classes MUST NOT extend other classes.
 
