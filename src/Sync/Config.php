@@ -245,6 +245,7 @@ final class Config
                 [$names, $migrationWarnings] = self::slugEntries($option, $names);
                 $warnings = array_merge($warnings, $migrationWarnings);
             }
+
             if ($option === 'include') {
                 $surface = ['include' => $names, 'exclude' => $surface['exclude']];
                 continue;
@@ -276,6 +277,7 @@ final class Config
                     . ' — the entry does not match anything';
                 continue;
             }
+
             $kept[] = $entry;
         }
 

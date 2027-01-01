@@ -87,6 +87,7 @@ final class FileSync
                     $result['pruned'][] = $name;
                     continue;
                 }
+
                 $result['prunable'][] = $name;
                 continue;
             }
@@ -147,6 +148,7 @@ final class FileSync
                 $result['written'][] = $name;
                 return;
             }
+
             $result['skipped'][] = $name;
             return;
         }
@@ -159,6 +161,7 @@ final class FileSync
                 file_put_contents($target, $wrapped);
                 $result['written'][] = $name;
             }
+
             return;
         }
 

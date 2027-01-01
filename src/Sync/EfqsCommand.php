@@ -205,25 +205,32 @@ final class EfqsCommand
         foreach ($result['written'] as $name) {
             self::line('synced: ' . $surface . '/' . $name);
         }
+
         foreach ($result['skipped'] as $name) {
             self::line('skipped (locally modified; --force to overwrite): ' . $surface . '/' . $name);
         }
+
         foreach ($result['foreign'] as $name) {
             self::line('foreign (no sync header; not touched): ' . $surface . '/' . $name);
         }
+
         foreach ($result['stale'] as $name) {
             $verb = 'removed stale: ';
             if ($check) {
                 $verb = 'stale: ';
             }
+
             self::line($verb . $surface . '/' . $name);
         }
+
         foreach ($result['prunable'] as $name) {
             self::line('prunable (not in include; --prune to remove): ' . $surface . '/' . $name);
         }
+
         foreach ($result['pruned'] as $name) {
             self::line('pruned: ' . $surface . '/' . $name);
         }
+
         foreach ($result['drifted'] as $name) {
             self::line('drifted: ' . $surface . '/' . $name);
         }
@@ -247,6 +254,7 @@ final class EfqsCommand
         if ($command !== null) {
             self::line('Unknown command: ' . $command);
         }
+
         self::line(self::USAGE);
 
         return ($command === null) ? 0 : 1;
