@@ -19,7 +19,11 @@ final class FileSyncTest extends TestCase
     protected function tearDown(): void
     {
         $files = glob($this->directory . '/*');
-        if ($this->directory !== '' && is_dir($this->directory) && is_array($files)) {
+        if (
+            $this->directory !== ''
+            && is_dir($this->directory)
+            && is_array($files)
+        ) {
             foreach ($files as $file) {
                 unlink($file);
             }
