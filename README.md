@@ -150,7 +150,7 @@ We adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaz
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
-| [Blank Line Must Precede Control Structure](conventions/BlankLineMustPrecedeControlStructure/instructions.md) | available | available | available |
+| [Blank Line Must Follow Control Structure](conventions/BlankLineMustFollowControlStructure/instructions.md) | available | available | available |
 | Callables Must Declare Type | internal | unavailable | available |
 | [Chained Conditions Must Be On Separate Lines](conventions/ChainedConditionsMustBeOnSeparateLines/instructions.md) | available | available | available |
 | [Classes Must Be Standalone](conventions/ClassesMustBeStandalone/instructions.md) | available | available | available |
