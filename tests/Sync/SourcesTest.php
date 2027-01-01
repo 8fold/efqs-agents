@@ -112,6 +112,7 @@ final class SourcesTest extends TestCase
             if (mkdir($path, 0755, true) === false) {
                 throw new RuntimeException('Unable to create the test directory.');
             }
+
             $this->directory = $path;
         }
 

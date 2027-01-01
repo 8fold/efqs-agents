@@ -66,10 +66,12 @@ final class Sources
             if ($slug === null) {
                 throw new RuntimeException('Unable to derive an instruction slug from: ' . $path);
             }
+
             $filename = '8fold-' . $slug . '.instructions.md';
             if (array_key_exists(strtolower($filename), $taken)) {
                 throw new RuntimeException('Instruction name collision: ' . $filename);
             }
+
             $canonical[$slug] = [
                 'filename' => $filename,
                 'payload' => self::read($path),
