@@ -84,6 +84,8 @@ Synced content is layered. Core docs and conventions are tooling-agnostic: nothi
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
 | [Abstract Classes Must Declare Rationale](conventions/AbstractClassesMustDeclareRationale/instructions.md) | available | true | true |
+| [Blank Line Must Follow Control Structure](conventions/BlankLineMustFollowControlStructure/instructions.md) | available | true | true |
+| [Chained Conditions Must Be On Separate Lines](conventions/ChainedConditionsMustBeOnSeparateLines/instructions.md) | available | true | true |
 | [Class Name Strings Must Use Class Constants](conventions/ClassNameStringsMustUseClassConstants/instructions.md) | available | true | true |
 | [Concrete Classes Must Be Final](conventions/ConcreteClassesMustBeFinal/instructions.md) | available | true | true |
 | [Files Must Import Class Names](conventions/FilesMustImportClassNames/instructions.md) | available | true | true |
@@ -150,9 +152,7 @@ We adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaz
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
-| [Blank Line Must Follow Control Structure](conventions/BlankLineMustFollowControlStructure/instructions.md) | available | available | available |
 | Callables Must Declare Type | internal | unavailable | available |
-| [Chained Conditions Must Be On Separate Lines](conventions/ChainedConditionsMustBeOnSeparateLines/instructions.md) | available | available | available |
 | [Classes Must Be Standalone](conventions/ClassesMustBeStandalone/instructions.md) | available | available | available |
 | [Classes Must Not Extend Other Classes](conventions/ClassesMustNotExtendOtherClasses/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
