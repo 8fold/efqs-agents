@@ -152,7 +152,6 @@ We adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaz
 
 | Convention | Agent | Style | Static analysis |
 | :--- | :--- | :--- | :--- |
-| Callables Must Declare Type | internal | unavailable | available |
 | [Classes Must Be Standalone](conventions/ClassesMustBeStandalone/instructions.md) | available | available | available |
 | [Classes Must Not Extend Other Classes](conventions/ClassesMustNotExtendOtherClasses/instructions.md) | available | unavailable | unavailable |
 | [Classes Should Be Final](conventions/ClassesShouldBeFinal/instructions.md) | available | available | available |
@@ -164,6 +163,8 @@ We adopt all 5 sets of [Spaze disallowed function calls](https://github.com/spaz
 <!-- @conventions:consideration -->
 <!-- This table is generated from config.php; do not edit. -->
 
-_None yet._
+| Convention | Agent | Style | Static analysis |
+| :--- | :--- | :--- | :--- |
+| Callables Must Declare Type | internal | unavailable | true |
 
 ---
