@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Eightfold\EfqsAgents\Sync;
 
 use Eightfold\EfqsAgents\Sync\Header;
+use Eightfold\EfqsContracts\Callables\Command;
+use Eightfold\EfqsContracts\Callables\MagicConstruct;
+use Eightfold\EfqsContracts\Callables\Query;
 
 use RuntimeException;
 
@@ -33,6 +36,7 @@ final class FileSync
 
     public const string CHECK = 'check';
 
+    #[MagicConstruct]
     public function __construct(
         private readonly string $version,
     ) {
@@ -55,6 +59,7 @@ final class FileSync
      *     drifted: list<string>
      * }
      */
+    #[Command]
     public function sync(
         array $canonical,
         string $targetDirectory,
@@ -116,6 +121,7 @@ final class FileSync
      *     drifted: list<string>
      * } $result
      */
+    #[Command]
     private function syncOne(
         string $name,
         string $target,
@@ -181,6 +187,7 @@ final class FileSync
      *     drifted: list<string>
      * } $result
      */
+    #[Command]
     private function apply(
         string $name,
         string $target,
@@ -206,6 +213,7 @@ final class FileSync
     /**
      * @return list<string>
      */
+    #[Query]
     private function localSyncedFiles(string $targetDirectory): array
     {
         if (is_dir($targetDirectory) === false) {

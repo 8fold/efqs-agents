@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsAgents\Sync;
 
+use Eightfold\EfqsContracts\Callables\Query;
 use RuntimeException;
 
 /**
@@ -17,6 +18,7 @@ final class Sources
      *
      * @return array<string, string>
      */
+    #[Query]
     public static function docs(string $packageRoot): array
     {
         return self::flatMarkdown($packageRoot . '/docs');
@@ -34,6 +36,7 @@ final class Sources
      *
      * @return array<string, array{filename: string, payload: string, origin: 'convention'|'operational'}>
      */
+    #[Query]
     public static function instructions(string $packageRoot): array
     {
         $files = glob($packageRoot . '/conventions/*/instructions.md');
@@ -85,6 +88,7 @@ final class Sources
     /**
      * @return array<string, string>
      */
+    #[Query]
     private static function flatMarkdown(string $directory): array
     {
         $files = glob($directory . '/*.md');
@@ -100,6 +104,7 @@ final class Sources
         return $canonical;
     }
 
+    #[Query]
     private static function read(string $path): string
     {
         $contents = file_get_contents($path);

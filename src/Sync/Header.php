@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsAgents\Sync;
 
+use Eightfold\EfqsContracts\Callables\Factory;
+use Eightfold\EfqsContracts\Callables\Query;
+
 /**
  * The sync state record carried inside each synced file: one HTML comment on
  * the first line, holding the source package, its version, and the sha1 of
@@ -19,6 +22,7 @@ final class Header
     /**
      * Wraps canonical content in its sync header.
      */
+    #[Factory]
     public static function wrap(string $payload, string $version): string
     {
         return '<!-- Synced from ' . self::PACKAGE . ' ' . $version
@@ -33,6 +37,7 @@ final class Header
      *
      * @return array{hash: string, payload: string}|null
      */
+    #[Query]
     public static function parse(string $contents): ?array
     {
         $firstLine = strtok($contents, "\n");
@@ -48,6 +53,7 @@ final class Header
         return ['hash' => $matches[2], 'payload' => $payload];
     }
 
+    #[Query]
     public static function hash(string $payload): string
     {
         return hash('sha256', $payload);

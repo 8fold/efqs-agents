@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsAgents\Sync;
 
+use Eightfold\EfqsContracts\Callables\Command;
+use Eightfold\EfqsContracts\Callables\MagicConstruct;
+use Eightfold\EfqsContracts\Callables\Query;
+
 use Eightfold\EfqsAgents\Sync\AnalyzerRegistrations;
 use Eightfold\EfqsAgents\Sync\Config;
 use Eightfold\EfqsAgents\Sync\FileSync;
@@ -47,6 +51,7 @@ final class EfqsCommand
     /**
      * @param null|callable(string): void $write output sink; defaults to STDOUT
      */
+    #[MagicConstruct]
     public function __construct(?callable $write = null)
     {
         $this->write = $write ?? function (string $message): void {
@@ -57,6 +62,7 @@ final class EfqsCommand
     /**
      * @param list<string> $argv the raw argv including the script name
      */
+    #[Command]
     public function run(array $argv, string $packageRoot, ?string $version = null): int
     {
         $arguments = array_slice($argv, 1);
@@ -113,6 +119,7 @@ final class EfqsCommand
      * @param array<string, array{filename: string, payload: string, origin: string}> $bySlug
      * @param FileSync::WRITE|FileSync::CHECK $mode
      */
+    #[Command]
     private function syncInstructions(
         FileSync $sync,
         Config $config,
@@ -163,6 +170,7 @@ final class EfqsCommand
      * @param array<string, string> $upstream upstream filename => payload
      * @param FileSync::WRITE|FileSync::CHECK $mode
      */
+    #[Command]
     private function syncSurface(
         FileSync $sync,
         Config $config,
@@ -200,6 +208,7 @@ final class EfqsCommand
      *     drifted: list<string>
      * } $result
      */
+    #[Command]
     private function report(string $surface, array $result, bool $check): int
     {
         foreach ($result['written'] as $name) {
@@ -249,6 +258,7 @@ final class EfqsCommand
         return 0;
     }
 
+    #[Command]
     private function usage(?string $command): int
     {
         if ($command !== null) {
@@ -260,6 +270,7 @@ final class EfqsCommand
         return ($command === null) ? 0 : 1;
     }
 
+    #[Command]
     private function line(string $message): void
     {
         ($this->write)($message);
