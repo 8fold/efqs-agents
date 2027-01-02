@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Eightfold\EfqsAgents\Sync;
 
 use Composer\InstalledVersions;
+use Eightfold\EfqsContracts\Callables\Query;
 
 /**
  * Resolves the installed package version for sync headers; falls back to
@@ -12,6 +13,7 @@ use Composer\InstalledVersions;
  */
 final class Version
 {
+    #[Query]
     public static function current(): string
     {
         if (

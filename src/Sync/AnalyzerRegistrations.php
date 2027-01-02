@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsAgents\Sync;
 
+use Eightfold\EfqsContracts\Callables\Query;
+
 /**
  * The convention slugs a consumer registers with the analyzers, read back
  * from its phpstan.neon (Eightfold\EfqsRules\<Slug>\PHPStanRule services) and
@@ -18,6 +20,7 @@ final class AnalyzerRegistrations
     /**
      * @return list<string>
      */
+    #[Query]
     public static function slugs(string $targetRoot): array
     {
         $slugs = [];
@@ -49,6 +52,7 @@ final class AnalyzerRegistrations
      * @param list<string> $exclude
      * @return list<string>
      */
+    #[Query]
     public static function crossCheck(
         string $targetRoot,
         array $upstreamBySlug,
@@ -82,6 +86,7 @@ final class AnalyzerRegistrations
         return $warnings;
     }
 
+    #[Query]
     private static function read(string $path): ?string
     {
         if (is_file($path) === false) {

@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsAgents\Sync;
 
+use Eightfold\EfqsContracts\Callables\Factory;
+use Eightfold\EfqsContracts\Callables\MagicConstruct;
+use Eightfold\EfqsContracts\Callables\Query;
+
 /**
  * The consumer's content map: an optional "extra"."efqs-agents" section in
  * the consuming repository's composer.json choosing what each sync surface
@@ -49,12 +53,14 @@ final class Config
      * @param array<string, array{include: list<string>|null, exclude: list<string>}> $surfaces
      * @param list<string> $warnings config defects reported on every run
      */
+    #[MagicConstruct]
     private function __construct(
         private readonly array $surfaces,
         private readonly array $warnings,
     ) {
     }
 
+    #[Factory]
     public static function load(string $targetRoot): self
     {
         $path = $targetRoot . '/composer.json';
@@ -104,6 +110,7 @@ final class Config
      * @param array<string, string> $canonical upstream filename => payload
      * @return array<string, string>
      */
+    #[Query]
     public function filter(string $surface, array $canonical): array
     {
         $include = $this->surfaces[$surface]['include'] ?? null;
@@ -127,6 +134,7 @@ final class Config
      * @param array<string, array{filename: string, payload: string, origin: string}> $bySlug
      * @return array<string, array{filename: string, payload: string, origin: string}>
      */
+    #[Query]
     public function filterInstructions(array $bySlug): array
     {
         $include = $this->surfaces['instructions']['include'] ?? null;
@@ -150,6 +158,7 @@ final class Config
      *
      * @return list<string>
      */
+    #[Query]
     public function includedSlugs(): array
     {
         return $this->surfaces['instructions']['include'] ?? [];
@@ -158,6 +167,7 @@ final class Config
     /**
      * @return list<string>
      */
+    #[Query]
     public function excludedNames(string $surface): array
     {
         return $this->surfaces[$surface]['exclude'] ?? [];
@@ -175,6 +185,7 @@ final class Config
      *     or slug => entry (instructions)
      * @return list<string>
      */
+    #[Query]
     public function diagnostics(string $surface, array $upstream): array
     {
         $include = $this->surfaces[$surface]['include'] ?? [];
@@ -211,6 +222,7 @@ final class Config
     /**
      * @return list<string>
      */
+    #[Query]
     public function warnings(): array
     {
         return $this->warnings;
@@ -219,6 +231,7 @@ final class Config
     /**
      * @return array{0: array{include: list<string>|null, exclude: list<string>}, 1: list<string>}
      */
+    #[Query]
     private static function surface(string $name, mixed $value): array
     {
         if (is_array($value) === false) {
@@ -264,6 +277,7 @@ final class Config
      * @param list<string> $names
      * @return array{0: list<string>, 1: list<string>}
      */
+    #[Query]
     private static function slugEntries(string $option, array $names): array
     {
         $kept = [];
